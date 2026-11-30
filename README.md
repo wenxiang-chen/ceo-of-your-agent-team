@@ -1,12 +1,12 @@
 # CEO of Your Agent Team
 
-Free Claude skills for software engineers moving into AI.
+Free Claude skills for doing your own work with AI agents.
 
 With AI, one person can take on work that once took a team. The agents can do more and more of the work. The part that stays yours is the CEO's job: choose the problem, decide what a good result looks like, and own the outcome. Each skill here helps with one step of that job.
 
 | Skill | What it does |
 | --- | --- |
-| [find-your-problem](find-your-problem/SKILL.md) | Helps you pick a problem worth working on for your next AI project. It reads your resume and notes, asks a few questions, suggests up to three problems, recommends one, and gives you one small test for this week. About 20 to 30 minutes. |
+| [find-your-problem](find-your-problem/SKILL.md) | Helps you pick a problem worth solving with AI. It reads what you share or connect, asks only what that doesn't answer, suggests up to three problems, recommends one, and gives you one small test for this week. About 20 to 30 minutes. |
 
 ## Install
 
@@ -31,7 +31,7 @@ Every skill in this repo installs the same way: use its folder name, and its own
 
 ## Before you run it
 
-Give it some context. A short summary of your background, your latest resume, and links to your GitHub or a few projects are enough. Attach them, paste them, or connect your tools, like Notion, your calendar or your mail. The skill reads those first, tells you which sources it actually read, and asks only about what they don't answer.
+Give it some context. A short summary of your background, your resume, or links to your work are enough. Attach them, paste them, or connect tools you already use. The skill reads what you share first, tells you which sources it actually read, and asks only about what that doesn't answer.
 
 ## What you get
 
