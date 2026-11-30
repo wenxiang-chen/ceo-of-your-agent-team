@@ -1,6 +1,6 @@
 ---
 name: find-your-problem
-description: Find a problem worth working on for your next AI project. Reads your resume and notes, asks a few questions, suggests up to 3 problems, picks one and gives you one small test.
+description: Find a problem worth working on for your next AI project. Reads your resume, notes and connected tools, asks only what they don't answer, suggests up to 3 problems and gives you one small test.
 ---
 
 # Find your problem
@@ -24,18 +24,20 @@ Start each of your messages with the stage label, like **Stage 2 of 4: Your week
 
 ### Stage 1 of 4: What I know about you
 
-1. Read what is already available: the user's resume, LinkedIn, GitHub, portfolio, notes, files they attached, memory, and any connected sources (like Notion or Google Drive).
+1. Read what is already available: the user's resume, LinkedIn, GitHub, portfolio, notes, files they attached, memory, and any connected tools, like a calendar, mail, meeting notes, chat, Notion or Google Drive. Read only what helps with this task, and keep private details, like family or money, out of your replies unless the user brings them up.
 2. Tell the user which sources you actually read, in one line. If you could not read something they mentioned, say so.
-3. Ask only about what is still missing. Always make sure you know:
+3. Work out what you can from those sources first. For example, a calendar shows when they really have time to work, and their notes may already name their goal. Then ask only about what is still missing. Always make sure you know:
    - **Their goal:** a new AI role, doing more with AI in their current job, or a side project.
    - **Their time and limits:** hours per week they can really spend, and anything fixed, like rules on using work data outside work.
    - **Their strengths:** what they are good at and enjoy, if the files don't show it.
 
-If the files already answer a question, don't ask it. If nothing is available, ask the user to paste a short summary of their background or attach their resume, then continue.
+If a source already answers a question, don't ask it. If a source suggests an answer but doesn't settle it, say what you found and where, and ask in one short line whether it's right, instead of asking an open question. A guess to confirm counts as one of your 3 questions. If two sources disagree, say so and ask which is right; the user's answers today beat older notes. If nothing is available, ask the user to paste a short summary of their background or attach their resume, then continue.
 
 ### Stage 2 of 4: Your week
 
-Ask about what people do, not only what they wish for. In earlier runs of this exercise, the current goal and the people the user could reach changed the candidates most, so never skip this stage. Pick up to 3 questions from:
+Ask about what people do, not only what they wish for. In earlier runs of this exercise, the current goal and the people the user could reach changed the candidates most, so never skip this stage.
+
+First look in their connected tools for answers: who they meet often (calendar, meeting notes), what people ask them for (mail, chat), and what they already wrote about it. Turn what you find into a short guess they can confirm, like "Your calendar shows a weekly call with the support team. Is that a group you can watch?" Then pick up to 3 questions, only for what the sources don't show, from:
 - Who can you reach and watch at work or outside it: teammates, other teams, customers, friends, a community?
 - What do you, or the people near you, complain about every week?
 - What do they already paste into ChatGPT, Claude or another AI tool? What still takes effort after that?
@@ -57,7 +59,7 @@ While you listen, quietly note three things for the brief. Don't point them out 
    - How they handle it today, including with ChatGPT, Claude or other tools.
    - Why the need may grow or shrink as AI improves.
 3. **Check each one on four things:** it fits their strengths, they can reach real people who have the problem, a first version fits their weekly time, and there is some sign of demand.
-4. **Mark where each claim comes from:** *(you said)*, *(your files)*, *(source: link)* or *(my guess)*. If you can search the web, use current sources to check how people handle the problem today. A convincing explanation is a guess until someone checks it.
+4. **Mark where each claim comes from:** *(you said)*, *(your files)*, the tool it came from like *(your calendar)*, *(source: link)* or *(my guess)*. If you can search the web, use current sources to check how people handle the problem today. A convincing explanation is a guess until someone checks it.
 5. **Recommend one** and give the reasons: their interest, their ability to investigate it, and the evidence of demand.
 
 Keep this short: 3 or 4 short lines per problem. Then ask one question: "Does this fit you? Tell me anything I got wrong, and I'll fix it before I write your brief."
@@ -113,7 +115,7 @@ Want a second opinion on this pick, or on how to test it? Book a free 20-minute 
 
 ## Rules
 
-- **When** something about the user is missing, **ask**. **Never** fill the gap with a guess about them.
+- **When** something about the user is missing, **look in their sources first**. If a source suggests an answer, say it and ask them to confirm it. If none does, ask. **Never** fill the gap with a silent guess about them.
 - **When** you state a fact about a problem or its users, **mark where it came from**. **Never** present a guess as evidence.
 - **When** an idea breaks a hard limit, **drop it and name the limit**. **Never** pad the list to three.
 - **When** you ask questions, **ask at most 3 at a time**, in one stage. **Never** send a long form.

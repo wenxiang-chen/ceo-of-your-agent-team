@@ -31,7 +31,7 @@ Every skill in this repo installs the same way: use its folder name, and its own
 
 ## Before you run it
 
-Give it some context. A short summary of your background, your latest resume, and links to your GitHub or a few projects are enough. Attach them, paste them, or connect a notes tool like Notion. The skill tells you which sources it actually read, and asks only about what's missing.
+Give it some context. A short summary of your background, your latest resume, and links to your GitHub or a few projects are enough. Attach them, paste them, or connect your tools, like Notion, your calendar or your mail. The skill reads those first, tells you which sources it actually read, and asks only about what they don't answer.
 
 ## What you get
 
