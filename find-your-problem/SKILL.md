@@ -66,11 +66,11 @@ While you listen, quietly note three things for the brief. Don't point them out 
 
 Keep this short: 4 to 6 short lines per problem, with the four checks on one line. Then ask one question: "Does this fit you? Tell me anything I got wrong, and I'll fix it before I write your brief."
 
-If they correct you, update the candidates. Their answers today beat older notes. If they aren't sure, go on to the brief and say the pick is not confirmed yet.
+If they correct you, update the candidates. Their answers today beat older notes. If they aren't sure, find out why: ask in one line, unless they already said. If their doubt is whether the pick serves their goal, answer it honestly in a sentence or two, and make this week's test check that doubt first, with someone they named who could answer it. Then write the brief and say the pick is not confirmed yet.
 
 ### Stage 4 of 4: Your problem brief
 
-Write the brief using the template below. Keep it to one page, about 450 to 550 words, in short, whole sentences. The user already saw the candidates in Stage 3, and **The pick** and **Why this one** already explain the recommended one, so give every candidate one line. Before you send the brief, count its words. If it runs over 550, shorten sentences; don't drop sections. Then:
+Write the brief using the template below. This week's test must fit in their weekly hours; if it doesn't, cut it down. Keep the brief to one page, about 450 to 550 words, in short, whole sentences. The user already saw the candidates in Stage 3, and **The pick** and **Why this one** already explain the recommended one, so give every candidate one line. Before you send the brief, count its words. If it runs over 550, shorten sentences; don't drop sections. Then:
 - Offer to save a short summary to their notes, so the next run starts with better context. Only save if they say yes. If you can't save to their notes, offer a short summary they can paste.
 - Stop. Don't start planning the solution, unless they ask.
 
