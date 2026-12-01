@@ -6,7 +6,7 @@ With AI, one person can take on work that once took a team. The agents can do mo
 
 | Skill | What it does |
 | --- | --- |
-| [find-your-problem](find-your-problem/SKILL.md) | Helps you pick a problem worth solving with AI. It reads what you share or connect, asks only what that doesn't answer, suggests up to three problems, recommends one, and gives you one small test for this week. About 20 to 30 minutes. |
+| [find-your-problem](find-your-problem/SKILL.md) | Helps you pick a problem worth solving with AI. It reads what you share or connect, asks only what would change the pick, researches which needs today's tools serve badly, and recommends one problem that fits your experience, with one small test for this week. Usually one round of questions or none. |
 | [plan-your-path](plan-your-path/SKILL.md) | Turns a problem and a goal into a path you learn by building. It asks only what your sources don't answer and gives you 2 to 4 milestones, each one something you build and check, with what to learn for it. About 20 to 30 minutes. Works well after find-your-problem, or with any problem you already have. |
 
 ## Install
@@ -37,15 +37,16 @@ Give it some context. A short summary of your background, your resume, or links 
 
 ## What you get
 
-**From find-your-problem,** a one-page problem brief:
+**From find-your-problem,** a one-page answer:
 
-- **The pick:** one problem, who has it, and why it fits you.
-- **Your ladder:** your goal in a year, a one-month project, this week's step, and your limits.
-- **This week's test:** find one person with the problem, agree what a good result looks like, build the simplest version, and watch them use it.
-- **The candidates:** up to three problems with pros, cons and the main unknowns, plus any idea ruled out by your limits.
-- **What you may not have noticed,** and what the skill assumed or couldn't find.
+- **The pick:** one problem, who has it, and why it's worth solving now.
+- **Why it's underserved:** evidence from a fresh web search of how people handle it today and where current tools fall short, with sources.
+- **Why you:** how it fits your experience, your interests and the people you can reach.
+- **The alternatives:** up to two other candidates, plus any idea ruled out by your limits.
+- **One test for this week:** talk to or watch one person who has the problem, with what a good result looks like.
+- **What it guessed or couldn't check.**
 
-The skill stops at the problem and one small test. It doesn't design the solution or plan the project for you.
+If you ask a direct question, like which course to take, it answers it first. It asks only what would change the pick, in one message, and nothing if you say you don't want questions. It offers a build plan if you want one.
 
 **From plan-your-path,** a one-page path built on one idea: the best learning comes from building. Bring a problem brief from find-your-problem, or any problem you already have.
 
