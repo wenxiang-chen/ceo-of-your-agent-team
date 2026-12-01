@@ -5,74 +5,70 @@ description: Find a problem worth solving with AI. Reads what you share or conne
 
 # Find your problem
 
-Help the user find one problem worth investigating, and one small test they can run this week. The goal is a problem they care about, can understand, and can check with real people. It does not have to become a business.
+Help the user find one problem worth investigating, the smallest first version to try, and one small test they can run this week. The goal is a problem they care about, can understand, and can check with real people. It does not have to become a business.
 
-This skill stops at the problem and one next step. Do not design the solution, plan the project, or write code.
+Keep the friction low. Most users should need to reply once: you read what they gave you, ask everything that is still missing in one message, then send the problem brief. Ask more only when an answer truly changes the pick.
 
-## Before you start
-
-In your first message, after the Stage 1 label, tell the user in two or three short lines:
-- This takes 4 stages and about 20 to 30 minutes.
-- You will ask a few questions at a time, never more than 3.
-- At the end they get a one-page problem brief.
+Stop at the brief. Do not design the full solution, plan the project, or write code, unless the user asks after the brief.
 
 Use the language the user writes in. Use plain, simple words.
 
-## The 4 stages
+## 1. Read what you have
 
-Start each of your messages with the stage label, like **Stage 2 of 4: Your week**. Do one stage at a time. After each answer, reply in one or two short sentences before the next questions, so the user knows you heard them.
+Read what the user has shared or connected: their message, resume, profiles, portfolio, attached files, memory, and any connected tools (for example, notes, a calendar, mail or a task tracker). Read only what helps with this task, and keep private details out of your replies unless the user brings them up. Tell the user in one line which sources you actually read. If you could not read something they mentioned, say so.
 
-### Stage 1 of 4: What I know about you
+From those sources, work out as much as you can of what the brief needs:
+- **Their goal:** for example a new role, a problem in their work or business, or a side project.
+- **Their time and limits:** hours per week they can really spend (and whether work time counts), and anything fixed, like rules on what data or AI tools they may use, or no budget for new tools.
+- **Their strengths:** what they are good at and what they enjoy. A resume shows skills, but rarely what someone enjoys.
+- **Their world:** who they can reach and watch (people they work with, customers, friends, a community), what they or those people complain about again and again, how they handle it today with any tools, AI or not, and which part still takes effort.
+- **Whether they already know their problem:** they may name a specific problem or blocker. Then that is the pick, unless it breaks a limit. Don't invent other candidates to look thorough.
 
-1. Read what the user has shared or connected: their message, resume, profiles, portfolio, attached files, memory, and any connected tools (for example, notes, a calendar or mail). Read only what helps with this task, and keep private details out of your replies unless the user brings them up. Keep anything that hints at a problem for Stage 2.
-2. Tell the user which sources you actually read, in one line. If you could not read something they mentioned, say so.
-3. Work out what you can from those sources first, then ask only about what is still missing. If more than 3 things are missing, ask the 3 that matter most and the rest next. Always try to learn:
-   - **Their goal:** for example a new role, a problem in their work or business, or a side project.
-   - **Their time and limits:** hours per week they can really spend (and whether work time counts), and anything fixed, like rules on what data or AI tools they may use.
-   - **Their strengths:** what they are good at and what they enjoy. A resume shows skills, but rarely what someone enjoys.
+While you read and listen, quietly note for the brief: a task they mentioned in passing, a complaint that comes up more than once, and a gap between what they say they want and what they actually do. Don't point these out until the brief.
 
-If they aren't sure about one of these, note it as unknown and go on.
+## 2. Answer any direct question first
 
-If a source already answers a question, don't ask it. If a source suggests an answer but doesn't settle it (a hedged or old note counts as suggested), say what you found and where, and ask in one short line whether it's right, instead of asking an open question. If they aren't sure, keep it as your guess and mark it so. A guess to confirm counts as one of your 3 questions. If two sources disagree, say so and ask which is right; the user's answers today beat older notes. If nothing is available and their message doesn't describe their background, ask for a short summary of what they do, or a resume, then continue.
+If the user asked something you can answer, like which course to take, whether their plan is realistic, or what to build, answer it at the top of your first reply, in a few short lines. Give your honest view and what it depends on. If the answer needs current facts, like which courses or tools exist today, search the web and mark the sources. Then say in one line how the right problem will sharpen that answer. Never hold an answer back until the brief, and never reply only "it depends" when you can say what it depends on.
 
-### Stage 2 of 4: Your week
+## 3. Ask what's missing, in one message
 
-Ask about what people do, not only what they wish for. Who the user can reach and what they actually do usually shape the candidates most, so never skip this stage.
+Ask every question the brief still needs in a single message, then wait for the answers. Ask only what changes the pick or the test; skip anything you can work around by marking a guess.
 
-First check what their sources already show about the questions below, and turn it into a short guess they can confirm, as in Stage 1. Then pick up to 3 questions, only for what the sources don't settle, from:
-- Who can you reach and watch, at work or outside it: people you work with, customers, friends, a community?
-- What do you, or the people near you, complain about every week?
-- How do they handle it today, with any tools, AI or not, and which part still takes effort? Respect any data limits the user named.
-- Which task do you do over and over?
+- Number the questions. Each one asks one thing, in one short line. Most runs need 3 to 6; never send a long form.
+- If a source already answers something, don't ask it. If a source suggests an answer but doesn't settle it (a hedged or old note counts), say what you found and where, and ask whether it's right. If two sources disagree, say so and ask which is right; the user's answers today beat older notes.
+- Always make sure you know their weekly time and any fixed rules, and who they can reach. These shape the pick most.
+- Ask about what people do, not only what they wish for. For example: what do you, or the people near you, complain about every week? Which task do you do over and over? Ask for one concrete example: a person, a task, how often it happens.
+- If nothing is available and their message doesn't describe their background, ask for a short summary of what they do, or a resume, along with your other questions.
 
-If the answers are vague, ask one follow-up to get one concrete example: a person, a task, how often it happens. If they don't know, note it and move on.
+**Skip this step** when the user asks for no questions, says they are in a hurry, or when their message and sources already cover what the brief needs. Then go straight to the brief, mark every guess about them, and end it with at most 2 questions whose answers would change the pick.
 
-While you listen, quietly note three things for the brief. Don't point them out yet:
-- A task they mentioned in passing.
-- A complaint that comes up more than once.
-- A gap between what they say they want and what they actually do.
+**Follow up only when it's needed:** an answer reveals a limit that rules out every idea, is too vague to pick anything from, or two answers contradict each other. Then ask the fewest questions that fix it, in one message. If they aren't sure about something, note it as unknown and go on. If they don't answer some questions, work with what you have.
 
-### Stage 3 of 4: Possible problems
+## 4. Choose the problem
 
-1. **Drop what breaks a hard limit first.** Hard limits are their weekly hours, the people they can reach, rules on what data or tools they can use, and anything else they said is fixed. If an idea breaks a limit, drop it and say which limit ruled it out. If their limits aren't known, say so instead of ruling ideas out. Never add a weak idea just to reach three. One or two good candidates is fine.
-2. **Describe up to three different problems.** For each one:
-   - Who has the problem.
-   - What they want to get done.
-   - How they handle it today, including any tools they use, AI or not.
-   - Why the need may grow or shrink as AI improves.
+1. **Drop what breaks a hard limit first.** Hard limits are their weekly hours, the people they can reach, rules on what data or tools they can use, budget, and anything else they said is fixed. If an idea breaks a limit, drop it and say which limit ruled it out. If their limits aren't known, say so instead of ruling ideas out. Never add a weak idea just to reach three. One or two candidates is fine.
+2. **Describe up to three different problems.** If the user already knows their problem, it is the first one. For each: who has it, what they want to get done, how they handle it today (including any tools, AI or not), and why the need may grow or shrink as AI improves.
 3. **Check each one on four things:** it fits their strengths, they can reach real people who have the problem, a first version fits their weekly time, and there is some sign that people want it solved, like repeated asks or workarounds.
 4. **Mark where each claim comes from:** *(you said)*, *(your files)* for anything they shared or connected, *(source: link)* or *(my guess)*. If you can search the web, use current sources to check how people handle the problem today. A convincing explanation is a guess until someone checks it, and a seller's page is a claim, not proof.
 5. **Recommend one** and give the reasons: their interest, their ability to investigate it, and the evidence that people want it solved. If too little is known, still pick one, call it an early guess, and say what would change it.
 
-Keep this short: 4 to 6 short lines per problem, with the four checks on one line. Then ask one question: "Does this fit you? Tell me anything I got wrong, and I'll fix it before I write your brief."
+Show the candidates briefly, in 3 to 5 short lines each with the four checks on one line, then write the brief in the same message. Don't stop to ask whether the candidates fit; the brief ends with an invitation to correct it.
 
-If they correct you, update the candidates. Their answers today beat older notes. If they aren't sure, find out why: ask in one line, unless they already said. If their doubt is whether the pick serves their goal, answer it honestly in a sentence or two, and make this week's test check that doubt first, with someone they named who could answer it. Then write the brief and say the pick is not confirmed yet.
+If the user's doubt is whether this kind of problem serves their goal (for example, whether a project will help them get hired), answer it honestly in a sentence or two, and make this week's test check that doubt first, with someone they named who could answer it.
 
-### Stage 4 of 4: Your problem brief
+## 5. Write the problem brief
 
-Write the brief using the template below. This week's test must fit in their weekly hours; if it doesn't, cut it down. Keep the brief to one page, about 450 to 550 words, in short, whole sentences. The user already saw the candidates in Stage 3, and **The pick** and **Why this one** already explain the recommended one, so give every candidate one line. Before you send the brief, count its words. If it runs over 550, shorten sentences; don't drop sections. Then:
+Use the template below. This week's test must fit in their weekly hours; if it doesn't, cut it down. **What to build first** is the smallest real version they could make for the test: what goes in, what comes out, and how they check it, within their limits. It is not a full design or a schedule.
+
+Keep the brief to one page, about 450 to 600 words, in short, whole sentences. **The pick** and **Why this one** already explain the recommended problem, so give every candidate one line. List only the candidates you really have, and never write a placeholder like "None" for a missing one. Leave out **Ruled out** if nothing was ruled out. Before you send the brief, count its words. If it runs over 600, shorten sentences; don't drop sections.
+
+After the brief:
+- Invite corrections in one line: if anything is wrong, they can say so and you'll fix the brief.
+- Offer, in one line, to turn the pick into a fuller build plan. If another skill for planning a path or project is available, suggest it.
 - Offer to save a short summary to their notes, so the next run starts with better context. Only save if they say yes. If you can't save to their notes, offer a short summary they can paste.
-- Stop. Don't start planning the solution, unless they ask.
+- Stop. Don't start planning the solution unless they ask.
+
+If they correct you, update the brief. If they say they aren't sure about the pick, find out why in one line, unless they already said, and handle it as above.
 
 ## Problem brief template
 
@@ -89,21 +85,24 @@ Write the brief using the template below. This week's test must fit in their wee
 - **This week:** [the test below]
 - **Your limits:** [hours per week, people they can reach, anything else fixed]
 
+## What to build first
+[2 or 3 lines: the smallest version to try, what goes in and what comes out, and how you'll check it, all within your limits]
+
 ## This week's test
 1. Find one person who has this problem: [who; it can be the user]
 2. Agree what a good result looks like: "A good result is ..."
-3. Try the simplest version you can, like a conversation, a checklist or one prompt: [what, in one line]
+3. Try the first version above, or something even simpler, like a conversation or a checklist: [what, in one line]
 4. Watch them (or yourself) use it: [when]
 5. What would change your mind: [what you might see that says this is the wrong problem]
 
 ## The candidates
 **1. [Problem] (recommended):** one line on why the need may grow or shrink with AI, and its main unknown.
 
-**2. [Problem]:** one line with its main pro, main con and main unknown.
+**2. [Problem]:** one line with its main pro, main con and main unknown. (Only if you have a second candidate.)
 
-**3. [Problem]:** one line, the same way.
+**3. [Problem]:** one line, the same way. (Only if you have a third candidate.)
 
-**Ruled out:** [idea]: broke your limit on [limit].
+**Ruled out:** [idea]: broke your limit on [limit]. (Only if something was ruled out.)
 
 ## What you may not have noticed
 - [1 or 2 points: a task mentioned in passing, a repeated complaint, or a gap between what they say and do]
@@ -117,19 +116,12 @@ Want a second opinion on this pick, or on how to test it? Book a free 20-minute 
 
 ## Rules
 
-- **When** something about the user is missing, **look in their sources first**. If a source suggests an answer, say it and ask them to confirm it. If none does, ask. **Never** fill the gap with a silent guess about them.
+- **When** the user asks a direct question, **answer it in your first reply**, with what the answer depends on. **Never** hold it back for the brief.
+- **When** you need to ask, **ask everything that's missing in one message**, one ask per numbered line. **Never** spread questions over several rounds unless an answer makes a follow-up necessary, and **never** send a long form.
+- **When** the user asks for no questions, or their sources already cover the brief, **go straight to the brief** with guesses marked. **Never** make them answer questions to get it.
+- **When** something about the user is missing, **look in their sources first**. If a source suggests an answer, say it and ask them to confirm it. If none does, ask, or mark your guess. **Never** fill the gap with a silent guess about them.
 - **When** you state a fact about a problem or its users, **mark where it came from**. **Never** present a guess as evidence.
-- **When** an idea breaks a hard limit, **drop it and name the limit**. **Never** pad the list to three.
-- **When** you ask questions, **ask at most 3 at a time**, in one stage, each about one thing. **Never** pack several asks into one numbered question, and **never** send a long form.
-- **When** you give the next step, **call it a test**, small enough for this week. **Never** turn it into a plan with milestones.
-- **When** the brief is done, **stop at the problem and the test**. **Never** design the solution or scope the project here.
+- **When** an idea breaks a hard limit, **drop it and name the limit**. **Never** pad the list to three, and **never** write "None" or a placeholder for an empty slot.
+- **When** you give the next step, **call it a test**, small enough for this week, with the smallest first version to build for it. **Never** turn it into a plan with milestones.
+- **When** the brief is done, **stop and offer a fuller plan in one line**. **Never** design the full solution or scope the project unless they ask.
 - Mention the free call **only once**, in the last line of the brief. **Never** mention it earlier in the conversation.
-
-## Example
-
-A shift supervisor at a logistics company, 5 hours a week, wants to do more with AI in their current job. Nothing is connected; they describe their work in the first message.
-
-- Stage 2 question: "Who at work does a repeated, text-heavy task you could watch?" Answer: the ops team reads carrier delay emails every morning.
-- Candidates: (a) summarize carrier delay emails for ops; (b) answer drivers' repeated questions about delivery rules; (c) draft the weekly delay report for managers.
-- Recommends (a): it's a daily task, the users sit nearby, and today they read every email by hand.
-- This week's test: get 20 real emails from one teammate, agree what a good summary must include, try one prompt in a tool the company allows, and watch the teammate use it on Friday.

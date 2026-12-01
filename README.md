@@ -6,7 +6,7 @@ With AI, one person can take on work that once took a team. The agents can do mo
 
 | Skill | What it does |
 | --- | --- |
-| [find-your-problem](find-your-problem/SKILL.md) | Helps you pick a problem worth solving with AI. It reads what you share or connect, asks only what that doesn't answer, suggests up to three problems, recommends one, and gives you one small test for this week. About 20 to 30 minutes. |
+| [find-your-problem](find-your-problem/SKILL.md) | Helps you pick a problem worth solving with AI. It reads what you share or connect, asks only what that doesn't answer, answers any direct question first, suggests up to three problems, recommends one, and gives you the smallest first version to build and one small test for this week. Usually one round of questions, then the brief; none if you are in a hurry. |
 | [plan-your-path](plan-your-path/SKILL.md) | Turns a problem and a goal into a path you learn by building. It asks only what your sources don't answer and gives you 2 to 4 milestones, each one something you build and check, with what to learn for it. About 20 to 30 minutes. Works well after find-your-problem, or with any problem you already have. |
 
 ## Install
@@ -41,11 +41,12 @@ Give it some context. A short summary of your background, your resume, or links 
 
 - **The pick:** one problem, who has it, and why it fits you.
 - **Your ladder:** your goal in a year, a one-month project, this week's step, and your limits.
+- **What to build first:** the smallest real version of a fix, and how you'll check it.
 - **This week's test:** find one person with the problem, agree what a good result looks like, build the simplest version, and watch them use it.
 - **The candidates:** up to three problems with pros, cons and the main unknowns, plus any idea ruled out by your limits.
 - **What you may not have noticed,** and what the skill assumed or couldn't find.
 
-The skill stops at the problem and one small test. It doesn't design the solution or plan the project for you.
+If you ask a direct question, like which course to take, it answers it first. It asks everything it still needs in one message, and asks nothing if you already know your problem and it has what it needs, or if you say you don't want questions. The skill stops at the problem, a first version and one small test; it offers a fuller plan if you want one.
 
 **From plan-your-path,** a one-page path built on one idea: the best learning comes from building. Bring a problem brief from find-your-problem, or any problem you already have.
 
