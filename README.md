@@ -7,7 +7,7 @@ With AI, one person can take on work that once took a team. The agents can do mo
 | Skill | What it does |
 | --- | --- |
 | [find-your-problem](find-your-problem/SKILL.md) | Helps you pick a problem worth solving with AI. It reads what you share or connect, asks only what that doesn't answer, suggests up to three problems, recommends one, and gives you one small test for this week. About 20 to 30 minutes. |
-| [plan-your-path](plan-your-path/SKILL.md) | Turns a problem and a goal into a path you learn by building. It asks only what your sources don't answer and gives you 2 to 4 milestones, each one something you build and check, with what to learn for it. About 20 to 30 minutes. Run it after find-your-problem. |
+| [plan-your-path](plan-your-path/SKILL.md) | Turns a problem and a goal into a path you learn by building. It asks only what your sources don't answer and gives you 2 to 4 milestones, each one something you build and check, with what to learn for it. About 20 to 30 minutes. Works well after find-your-problem, or with any problem you already have. |
 
 ## Install
 
@@ -47,14 +47,14 @@ Give it some context. A short summary of your background, your resume, or links 
 
 The skill stops at the problem and one small test. It doesn't design the solution or plan the project for you.
 
-**From plan-your-path,** a one-page path built on one idea: the best learning comes from building. For each of 2 to 4 milestones:
+**From plan-your-path,** a one-page path built on one idea: the best learning comes from building. Bring a problem brief from find-your-problem, or any problem you already have.
 
-- **Build:** something a person can use or check. No milestone is only study.
-- **Learn for this:** up to 3 things the build needs, not a topic list.
-- **Tools, if needed:** 1 or 2 options from a fresh web search, with what was checked and when. The skill names no tools itself, so it never goes out of date.
-- **How you know it works,** an estimated time, and what to bring to a checkpoint review.
+- **The start:** your goal, who decides it worked, where you start, your limits, and an honest time check.
+- **2 to 4 milestones.** Each one has something to build (no milestone is only study), up to 3 things to learn for that build, tools only if needed (found by a fresh web search, with what was checked and when), a pass mark set before you build, an estimated time, and a checkpoint review.
+- **This week:** one small thing to make in one sitting.
+- **What would change the path,** and what the skill couldn't find or check.
 
-It ends with one small thing to make this week, and how to update the path from what didn't work.
+The skill never guesses about you; it asks, or writes "not known yet". If you don't have a project yet, it points you to find-your-problem first.
 
 ## Tell me how it went
 
