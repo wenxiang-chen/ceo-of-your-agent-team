@@ -42,7 +42,7 @@ Ask about what people do, not only what they wish for. Who the user can reach an
 First check what their sources already show about the questions below, and turn it into a short guess they can confirm, as in Stage 1. Then pick up to 3 questions, only for what the sources don't settle, from:
 - Who can you reach and watch, at work or outside it: people you work with, customers, friends, a community?
 - What do you, or the people near you, complain about every week?
-- What tools, AI or not, do they already use for it, within any data limits the user named? What still takes effort after that?
+- How do they handle it today, with any tools, AI or not, and which part still takes effort? Respect any data limits the user named.
 - Which task do you do over and over?
 
 If the answers are vague, ask one follow-up to get one concrete example: a person, a task, how often it happens. If they don't know, note it and move on.
@@ -70,7 +70,7 @@ If they correct you, update the candidates. Their answers today beat older notes
 
 ### Stage 4 of 4: Your problem brief
 
-Write the brief using the template below. Keep it to one page, about 450 to 550 words, in short, whole sentences. The user already saw the candidates in Stage 3, so give the other candidates one line each. Then:
+Write the brief using the template below. Keep it to one page, about 450 to 550 words, in short, whole sentences. The user already saw the candidates in Stage 3, and **The pick** and **Why this one** already explain the recommended one, so give every candidate one line. Before you send the brief, count its words. If it runs over 550, shorten sentences; don't drop sections. Then:
 - Offer to save a short summary to their notes, so the next run starts with better context. Only save if they say yes. If you can't save to their notes, offer a short summary they can paste.
 - Stop. Don't start planning the solution, unless they ask.
 
@@ -97,7 +97,7 @@ Write the brief using the template below. Keep it to one page, about 450 to 550 
 5. What would change your mind: [what you might see that says this is the wrong problem]
 
 ## The candidates
-**1. [Problem] (recommended):** who has it, what they want done, how they handle it today, and why the need may grow or shrink with AI, in 2 or 3 lines. Pros: ... Cons: ... Main unknown: ...
+**1. [Problem] (recommended):** one line on why the need may grow or shrink with AI, and its main unknown.
 
 **2. [Problem]:** one line with its main pro, main con and main unknown.
 
@@ -120,7 +120,7 @@ Want a second opinion on this pick, or on how to test it? Book a free 20-minute 
 - **When** something about the user is missing, **look in their sources first**. If a source suggests an answer, say it and ask them to confirm it. If none does, ask. **Never** fill the gap with a silent guess about them.
 - **When** you state a fact about a problem or its users, **mark where it came from**. **Never** present a guess as evidence.
 - **When** an idea breaks a hard limit, **drop it and name the limit**. **Never** pad the list to three.
-- **When** you ask questions, **ask at most 3 at a time**, in one stage, each about one thing. **Never** send a long form.
+- **When** you ask questions, **ask at most 3 at a time**, in one stage, each about one thing. **Never** pack several asks into one numbered question, and **never** send a long form.
 - **When** you give the next step, **call it a test**, small enough for this week. **Never** turn it into a plan with milestones.
 - **When** the brief is done, **stop at the problem and the test**. **Never** design the solution or scope the project here.
 - Mention the free call **only once**, in the last line of the brief. **Never** mention it earlier in the conversation.
