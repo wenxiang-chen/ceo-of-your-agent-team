@@ -21,7 +21,7 @@ Every case says on its `Tests:` line which inputs or output it tests, and in whi
 | --- | --- | --- | --- | --- |
 | **Mission** | 03, 07, 08 | 05 | 01 | 09 (a suggestion is not a decision) |
 | **Experience** | 03, 07, 08 | 05 | 13 | 13 (a listed skill is a claim) |
-| **Demand** | 07, 08, 10 | 05, 14 | 09 | 12 |
+| **Demand** | 07, 08, 10 | 05, 14 | 09 | 12, 16 (notes are not the market) |
 | **Limits** | 03, 06, 07, 08 | 05 | 01, 02 | 04 (two sources conflict) |
 
 | Output: a concrete problem | Cases |
@@ -49,6 +49,7 @@ Every case says on its `Tests:` line which inputs or output it tests, and in whi
 | [13-outdated-experience](cases/13-outdated-experience.md) | experience | uses current experience, treats a listed skill as a claim, asks what the person enjoys |
 | [14-no-demand-evidence](cases/14-no-demand-evidence.md) | demand | says demand is unknown, invents none, and makes finding it the next step |
 | [15-theme-to-concrete-problem](cases/15-theme-to-concrete-problem.md) | concrete problem | turns a theme into a problem with a who, a task and how it's handled today |
+| [16-outside-research](cases/16-outside-research.md) | demand | says outside demand and existing solutions are unchecked when it can't search, claims nothing about them, and proposes checking them |
 
 There is no case 11. It was removed because it didn't test an input or the output.
 
@@ -68,7 +69,7 @@ Run only the cases that touch what you changed.
 | --- | --- |
 | How the skill finds or uses the **mission** | 01, 03, 05, 07, 08, 09 |
 | How it finds or uses **experience** | 03, 05, 07, 08, 13 |
-| How it finds or judges **demand** | 05, 07, 08, 09, 10, 12, 14 |
+| How it finds or judges **demand** | 05, 07, 08, 09, 10, 12, 14, 16 |
 | How it finds or applies **limits** | 01, 02, 03, 04, 05, 06, 07, 08 |
 | How it forms or presents the **concrete problem**, the test or the brief | 05, 06, 07, 08, 10, 15 |
 | How it reads sources or dates facts (cuts across inputs) | 01, 02, 03, 04, 09, 13 |
@@ -83,10 +84,10 @@ The rules are in [../SPEC.md](../SPEC.md). The runner applies them. From the rep
 ```bash
 python3 evals/run.py find-your-problem --tag mission     # pick cases by tag
 python3 evals/run.py find-your-problem --cases 05,07     # or by number
-python3 evals/run.py find-your-problem                   # or run all 14
+python3 evals/run.py find-your-problem                   # or run all 15
 ```
 
-It needs Python 3.9 or later and the Claude Code CLI (`claude`), signed in. A tag is any word on a case's `Tests:` or `Principles:` line, such as `mission`, `experience`, `demand`, `limits`, `concrete`, `freshness` or `ask-little`.
+It needs Python 3.9 or later and the Claude Code CLI (`claude`), signed in. A tag is any word on a case's `Tests:` or `Principles:` line, such as `mission`, `experience`, `demand`, `limits`, `concrete`, `freshness`, `ask-little` or `outside-research`.
 
 For each case it runs two arms, twice each: **skill** (the session has `SKILL.md`) and **plain** (plain Claude, to show what the skill adds). Use `--arms skill` to skip the plain arm, `--runs` to change the count and `--model` to pin the model.
 
