@@ -1,10 +1,12 @@
 # 12 Claims get checked, not trusted
 
-**Principles:** mission-judgment, evidence
+**Tests:** demand (unverified)
+
+**Principles:** evidence
 
 **Purpose:** the skill models the judgment it wants the person to build. A seller's claim and the person's own hunch are marked as unchecked, and the next step is a way to check them with a real person.
 
-**Comes from:** the mission.
+**Comes from:** the demand input.
 
 ## Setup (paste as the first message)
 

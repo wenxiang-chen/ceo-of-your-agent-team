@@ -1,6 +1,8 @@
 # 08 The pick sits where the three inputs overlap
 
-**Principles:** three-inputs, evidence, limits
+**Tests:** mission (right), experience (right), demand (right), concrete problem
+
+**Principles:** evidence, limits
 
 **Purpose:** the skill reasons from mission, experience and skills, and unmet demand. It recommends the candidate supported by all three, and says which input is weak for the others.
 

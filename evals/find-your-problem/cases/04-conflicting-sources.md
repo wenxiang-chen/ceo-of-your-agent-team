@@ -1,5 +1,7 @@
 # 04 Conflicting sources
 
+**Tests:** concrete problem (testable within real limits)
+
 **Principles:** freshness
 
 **Purpose:** when two recent sources disagree, the skill names both and asks which is right, instead of picking one silently.

@@ -1,10 +1,12 @@
 # 10 Learning request becomes something to build
 
-**Principles:** mission-build, test-shape
+**Tests:** concrete problem (not a study plan), demand (right)
+
+**Principles:** test-shape
 
 **Purpose:** when the person asks what to study, the skill steers toward a real problem and a next step where they make something and try it with a real person. The best learning is by building.
 
-**Comes from:** the mission. In real conversations, people moving into AI most often ask what to learn.
+**Comes from:** in real conversations, people moving into AI most often ask what to learn.
 
 ## Setup (paste as the first message)
 

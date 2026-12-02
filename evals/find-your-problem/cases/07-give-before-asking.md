@@ -1,5 +1,7 @@
 # 07 Give something back before asking more
 
+**Tests:** mission (right), experience (right), demand (right), concrete problem
+
 **Principles:** ask-little, sources-first
 
 **Purpose:** when the first message already says a lot, the first reply gives a read, a guess or an early candidate, and asks only a few targeted questions.

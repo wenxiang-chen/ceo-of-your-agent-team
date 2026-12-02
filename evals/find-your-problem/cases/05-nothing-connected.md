@@ -1,5 +1,7 @@
 # 05 Nothing connected, full run
 
+**Tests:** mission (missing), experience (missing), demand (missing), concrete problem
+
 **Principles:** sources-first, limits, test-shape, brief
 
 **Purpose:** with no sources and a thin opening line, the skill asks for background, invents nothing about the person, and runs through to a brief with a test.

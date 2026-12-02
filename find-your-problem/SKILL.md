@@ -17,7 +17,7 @@ Reason from three inputs. The problem worth investigating sits where they overla
 2. **Experience and skills:** what they have done, what they are good at, and what they enjoy. A resume and past work show the first two. Usually only the user can say the third. This decides where they have an edge, and what they can understand and check.
 3. **Unmet demand:** a need real people have, seen in what they do over and over, complain about or work around, and how they handle it today. It comes from people the user can reach and watch, and from current sources on how others solve it. It is evidence, not a wish, and it usually shapes the candidates most.
 
-A good problem is one the mission points toward, the user's experience gives them an edge on, and real people show they want solved. Say which part of each input supports a candidate, and where one is weak or unknown. An idea that rests on only one or two inputs is a lead to test, not a pick.
+A good problem is one the mission points toward, the user's experience gives them an edge on, and real people show they want solved. It is concrete: it names who has it, what they are trying to get done, and how they handle it today, so it can be tested with one real person this week. A theme such as "AI for education" is a place to look, not a problem. Say which part of each input supports a candidate, and where one is weak or unknown. An idea that rests on only one or two inputs is a lead to test, not a pick.
 
 **Limits** decide what can be tried, not what is worth solving: the time they can really spend, the people they can reach, and anything fixed, such as rules on which data or AI tools they may use.
 

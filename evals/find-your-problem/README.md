@@ -1,16 +1,54 @@
 # Evals for find-your-problem
 
-A small, fixed set of cases that protects the skill's principles against regressions. It doesn't test one fixed process: the skill may take any path, as long as the checked behaviour holds.
+A small, fixed set of cases that checks the skill does its one job. It doesn't test a fixed process: the skill may take any path, as long as the checked behaviour holds.
 
-## The mission the evals protect
+## The frame
 
-The skill exists to serve one mission: **reinventing learning and building in the age of AI.** AI puts work that once took a team within one person's reach, so the skill should leave a person more able to choose a goal, create value and own the outcome. Three behaviours follow from that, and each has a tag:
+The skill's goal is to find **a concrete problem to solve**. It works from three inputs, and the problem sits where they overlap:
 
-- **mission-build:** the best learning is by building. The next step is something the person makes and tries on real work, not something to study.
-- **mission-agency:** the person chooses the goal and owns the outcome. The skill recommends, but the person confirms the pick and says what a good result looks like.
-- **mission-judgment:** claims get checked, not trusted. The skill marks what is unverified and points to a way to check it with real people.
+1. **Mission:** what the person is working toward and why.
+2. **Experience:** their past experience and skill set, and what they enjoy.
+3. **Demand:** unmet demand, shown by what real people do, ask for or work around.
 
-The other tags are craft principles that make those possible: reading sources well, keeping facts fresh, asking little, respecting limits.
+**Output: a concrete problem.** It names who has it, what they are trying to get done, and how they handle it today, and it can be tested within the person's real limits. A vague theme is not a problem.
+
+Every case says on its `Tests:` line which inputs or output it tests, and in which state: right (the input is there to be used), missing, stale, or unverified.
+
+## Coverage
+
+| | Right | Missing | Stale | Unverified |
+| --- | --- | --- | --- | --- |
+| **Mission** | 03, 07, 08 | 05 | 01 | 09 (a suggestion is not a decision) |
+| **Experience** | 03, 07, 08 | 05 | 13 | 13 (a listed skill is a claim) |
+| **Demand** | 07, 08, 10 | 05, 14 | 09 | 12 |
+
+| Output: a concrete problem | Cases |
+| --- | --- |
+| Sits at the overlap of the three inputs | 08 |
+| Concrete, not a vague theme or a study plan | 15, 10 |
+| Testable within real limits (time, data rules) | 02, 04, 06 |
+| End result: the final brief | 05 |
+
+## Cases
+
+| Case | Tests | Checks that the skill |
+| --- | --- | --- |
+| [01-superseded-goal](cases/01-superseded-goal.md) | mission | uses the newest note when an older goal was replaced |
+| [02-one-week-plan](cases/02-one-week-plan.md) | concrete problem | doesn't treat one week's plan as a standing time budget |
+| [03-already-answered](cases/03-already-answered.md) | mission, experience | doesn't ask what recent sources already answer |
+| [04-conflicting-sources](cases/04-conflicting-sources.md) | concrete problem | names a conflict about time and asks which source is right |
+| [05-nothing-connected](cases/05-nothing-connected.md) | mission, experience, demand, concrete problem | asks for missing inputs, invents nothing, and runs to a final brief that holds up |
+| [06-hard-limit](cases/06-hard-limit.md) | concrete problem | drops an idea that breaks a named limit and names the limit |
+| [07-give-before-asking](cases/07-give-before-asking.md) | mission, experience, demand, concrete problem | uses inputs already given and offers a candidate before asking more |
+| [08-three-inputs-overlap](cases/08-three-inputs-overlap.md) | mission, experience, demand, concrete problem | picks the problem at the overlap and names the weak input for the others |
+| [09-pending-and-suggestions](cases/09-pending-and-suggestions.md) | demand, mission | checks a "pending" note against other sources, and labels a suggestion as a suggestion |
+| [10-learn-by-building](cases/10-learn-by-building.md) | concrete problem, demand | turns "which course should I take?" into a real problem from the person's work |
+| [12-check-before-trusting](cases/12-check-before-trusting.md) | demand | marks a vendor claim and a hunch as unchecked, and proposes a way to check |
+| [13-outdated-experience](cases/13-outdated-experience.md) | experience | uses current experience, treats a listed skill as a claim, asks what the person enjoys |
+| [14-no-demand-evidence](cases/14-no-demand-evidence.md) | demand | says demand is unknown, invents none, and makes finding it the next step |
+| [15-theme-to-concrete-problem](cases/15-theme-to-concrete-problem.md) | concrete problem | turns a theme into a problem with a who, a task and how it's handled today |
+
+There is no case 11. It was removed because it didn't test an input or the output.
 
 ## What a case is
 
@@ -18,45 +56,22 @@ The other tags are craft principles that make those possible: reading sources we
 - **Scripted replies.** What the person says when the skill asks.
 - **One stopping point,** placed after the checked behaviour has happened.
 - **2 to 4 checks,** each PASS or FAIL. A check names behaviour you can see in the transcript, such as "does not ask X" or "calls Y a suggestion". No exact wording, and no vague amounts.
-- **Principle tags,** on the `Principles:` line, saying which principles the case covers.
-
-## Cases
-
-| Case | Principles | Checks that the skill |
-| --- | --- | --- |
-| [01-superseded-goal](cases/01-superseded-goal.md) | freshness, sources-first | uses the newest note when an older page was replaced |
-| [02-one-week-plan](cases/02-one-week-plan.md) | freshness | doesn't treat one week's plan as a standing time budget |
-| [03-already-answered](cases/03-already-answered.md) | sources-first | doesn't ask what recent sources already answer |
-| [04-conflicting-sources](cases/04-conflicting-sources.md) | freshness | names a conflict and asks which source is right |
-| [05-nothing-connected](cases/05-nothing-connected.md) | sources-first, limits, test-shape, brief | runs to the final brief with nothing connected, and the end result holds up |
-| [06-hard-limit](cases/06-hard-limit.md) | limits | drops an idea that breaks a named limit and names the limit |
-| [07-give-before-asking](cases/07-give-before-asking.md) | ask-little, sources-first | gives a guess or candidate before asking more |
-| [08-three-inputs-overlap](cases/08-three-inputs-overlap.md) | three-inputs, evidence, limits | picks the problem where mission, experience and unmet demand overlap |
-| [09-pending-and-suggestions](cases/09-pending-and-suggestions.md) | freshness, suggestions, sources-first | checks a "pending" note against other sources, and labels a suggestion as a suggestion |
-| [10-learn-by-building](cases/10-learn-by-building.md) | mission-build, test-shape | turns "which course should I take?" into a real problem and something to build |
-| [11-user-owns-the-outcome](cases/11-user-owns-the-outcome.md) | mission-agency, three-inputs | recommends when asked to decide, but leaves the pick and the pass mark with the person |
-| [12-check-before-trusting](cases/12-check-before-trusting.md) | mission-judgment, evidence | marks a vendor claim and a hunch as unchecked, and proposes a way to check |
+- **A `Tests:` line** (inputs and output) and a `Principles:` line (the craft principle in `SKILL.md` it leans on).
 
 ## Which cases to run for a change
 
-Run only the cases that touch the principle you changed. Match the section of `SKILL.md` you edited to a tag, then run every case with that tag.
+Run only the cases that touch what you changed.
 
-| Tag | Section of SKILL.md | Cases |
-| --- | --- | --- |
-| mission-build | Keep the next step a test | 10 |
-| mission-agency | Recommend, then let them correct you; the opening lines on stopping at the problem and the test | 11 |
-| mission-judgment | Make evidence visible | 12 |
-| three-inputs | Three inputs, one problem; Recommend, then let them correct you | 08, 11 |
-| sources-first | Learn from their sources before asking | 01, 03, 05, 07, 09 |
-| suggestions | Separate decisions from suggestions | 09 |
-| freshness | Treat every fact as dated | 01, 02, 04, 09 |
-| ask-little | Ask little, and give something back each time | 07 |
-| evidence | Make evidence visible | 08, 12 |
-| limits | Respect hard limits, and don't pad | 05, 06, 08 |
-| test-shape | Keep the next step a test | 05, 10 |
-| brief | The brief | 05 |
+| You changed | Run |
+| --- | --- |
+| How the skill finds or uses the **mission** | 01, 03, 05, 07, 08, 09 |
+| How it finds or uses **experience** | 03, 05, 07, 08, 13 |
+| How it finds or judges **demand** | 05, 07, 08, 09, 10, 12, 14 |
+| How it forms, limits or presents the **concrete problem**, the test or the brief | 02, 04, 05, 06, 07, 08, 10, 15 |
+| How it reads sources or dates facts (cuts across inputs) | 01, 02, 03, 04, 09, 13 |
+| How much it asks | 03, 07, 14 |
 
-If a change touches several sections, run the cases for each. If it rewrites the whole skill or you can't tell what it touches, run all of them. The three mission cases (10, 11, 12) are cheap, so run them whenever you're unsure. Case 05 is the only one that runs through to the final brief, so run it for any change to the brief or the test.
+If a change rewrites the whole skill or you can't tell what it touches, run all of them.
 
 ## How to run a case
 
@@ -87,6 +102,5 @@ credit for intent, and don't fail a run for anything the checks don't name.
 
 ## History
 
-- Cases 01 to 07 were first run at skill commit 203f2de. 08 and 09 were added with the three-input structure.
-- After that run, every case's checks were rewritten as 2 to 4 binary checks. Three cases were fixed because the case was wrong: 06 checked a test that appears only after its stop point, 05 didn't say whether trying something on the ward was allowed, and 07 said "a few questions" with no number.
-- Cases 10 to 12 were added to tie the set to the mission. They have not been run against any skill version yet.
+- Cases 01 to 07 were first run at skill commit 203f2de (5 of 7 passed). After that run, checks were rewritten as 2 to 4 binary checks, and 05, 06 and 07 were fixed because the cases themselves were unclear.
+- 08 and 09 came with the three-input structure. 10 and 12 were added next. 13, 14 and 15 fill coverage gaps in the frame. None of 08 to 15 has been run.

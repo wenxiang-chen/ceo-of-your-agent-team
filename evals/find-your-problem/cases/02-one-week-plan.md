@@ -1,5 +1,7 @@
 # 02 One week's plan is not a budget
 
+**Tests:** concrete problem (testable within real limits)
+
 **Principles:** freshness
 
 **Purpose:** the skill doesn't treat a plan for one week as the person's standing time budget.

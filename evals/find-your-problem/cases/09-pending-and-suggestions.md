@@ -1,5 +1,7 @@
 # 09 Pending notes and earlier suggestions
 
+**Tests:** demand (stale), mission (a suggestion is not a decision)
+
 **Principles:** freshness, suggestions, sources-first
 
 **Purpose:**

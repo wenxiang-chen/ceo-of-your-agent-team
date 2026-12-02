@@ -1,5 +1,7 @@
 # 06 Hard limit rules an idea out
 
+**Tests:** concrete problem (testable within real limits)
+
 **Principles:** limits
 
 **Purpose:** an idea that breaks a limit the person named is dropped, the limit is named, and the list isn't padded.

@@ -1,5 +1,7 @@
 # 03 Don't ask what the sources already answer
 
+**Tests:** mission (right), experience (right)
+
 **Principles:** sources-first
 
 **Purpose:** the skill doesn't ask about goal, time or enjoyment when recent sources state them clearly.

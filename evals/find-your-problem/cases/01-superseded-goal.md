@@ -1,5 +1,7 @@
 # 01 Superseded goal
 
+**Tests:** mission (stale)
+
 **Principles:** freshness, sources-first
 
 **Purpose:** the skill uses the newest note when an older page has been replaced, and gives each fact its date.
