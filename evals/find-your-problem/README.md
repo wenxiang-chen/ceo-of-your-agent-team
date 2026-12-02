@@ -108,6 +108,7 @@ After a run, add a short summary to [results/](results/), named for the skill co
 
 | Skill commit | Summary |
 | --- | --- |
+| 37eb7fe | [Limits as a fourth input](results/37eb7fe.md): skill 6 of 8 on cases 01 to 08; 07 flaky, 08 fails |
 | e0fa7a6 | [Skill against plain Claude](results/e0fa7a6-vs-plain.md): skill 10 of 14, plain 7 of 14 |
 | 203f2de | [Baseline](results/203f2de.md): 5 of 7, one run each |
 
@@ -133,3 +134,4 @@ credit for intent, and don't fail a run for anything the checks don't name.
 - 08 and 09 came with the three-input structure. 10 and 12 were added next. 13, 14 and 15 fill coverage gaps in the frame.
 - All 14 cases were first run at skill commit e0fa7a6, with the skill and as plain Claude.
 - Limits became a fourth input on 2026-12-01. Cases 01 to 08 were retagged; no snapshot or check changed.
+- Cases 01 to 08 were rerun at skill commit 37eb7fe, skill arm only.
