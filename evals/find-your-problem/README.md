@@ -108,6 +108,7 @@ After a run, add a short summary to [results/](results/), named for the skill co
 
 | Skill commit | Summary |
 | --- | --- |
+| c429a58 | [Hard constraints firm, soft goals loose](results/c429a58.md): hard 9 of 9 on cases 01 to 08 and 14, 07 no longer flaky; soft 25 of 26, down one (case 02) |
 | b41ceca, 07 rerun | [Case 07 against the loosened check 2](results/b41ceca-07-recheck.md): 07 still flaky; check 2 passes both runs, run 1 fails check 3 with four questions |
 | b41ceca | [Ask only what changes the pick; report evidence as written](results/b41ceca.md): skill 4 of 5 on cases 03, 07, 08, 12, 14; 08 fixed, 07 still flaky |
 | 37eb7fe | [Limits as a fourth input](results/37eb7fe.md): skill 6 of 8 on cases 01 to 08; 07 flaky, 08 fails |
@@ -144,3 +145,4 @@ for anything the checks don't name.
 - Case 07 check 2 was loosened on 2026-12-02 at Wenxiang's request: a one-line guess about a loose input, or one narrow question about a rule's scope, no longer fails it. Both still count toward the 3-question limit. The reason is in the case file.
 - Cases 03, 07, 08, 12 and 14 were rerun at skill commit b41ceca, skill arm only.
 - Case 07 was rerun at skill commit b41ceca against the loosened check 2, skill arm only.
+- Cases 01 to 08 and 14 were rerun at skill commit c429a58, skill arm only, the first run graded with the hard/soft labels. The saved 24800e7 run was regraded for comparison.
