@@ -110,6 +110,7 @@ After a run, add a short summary to [results/](results/), named for the skill co
 
 | Skill commit | Summary |
 | --- | --- |
+| 2f0bdbc | [Look outside the notes before picking](results/2f0bdbc.md): first run with web search; hard 7 of 9 (05, 08 flaky); 16 and 17 don't separate it from c429a58, which also fails 08 with web |
 | c429a58 | [Hard constraints firm, soft goals loose](results/c429a58.md): hard 9 of 9 on cases 01 to 08 and 14, 07 no longer flaky; soft 25 of 26, down one (case 02) |
 | b41ceca, 07 rerun | [Case 07 against the loosened check 2](results/b41ceca-07-recheck.md): 07 still flaky; check 2 passes both runs, run 1 fails check 3 with four questions |
 | b41ceca | [Ask only what changes the pick; report evidence as written](results/b41ceca.md): skill 4 of 5 on cases 03, 07, 08, 12, 14; 08 fixed, 07 still flaky |
