@@ -108,6 +108,7 @@ After a run, add a short summary to [results/](results/), named for the skill co
 
 | Skill commit | Summary |
 | --- | --- |
+| b41ceca, 07 rerun | [Case 07 against the loosened check 2](results/b41ceca-07-recheck.md): 07 still flaky; check 2 passes both runs, run 1 fails check 3 with four questions |
 | b41ceca | [Ask only what changes the pick; report evidence as written](results/b41ceca.md): skill 4 of 5 on cases 03, 07, 08, 12, 14; 08 fixed, 07 still flaky |
 | 37eb7fe | [Limits as a fourth input](results/37eb7fe.md): skill 6 of 8 on cases 01 to 08; 07 flaky, 08 fails |
 | e0fa7a6 | [Skill against plain Claude](results/e0fa7a6-vs-plain.md): skill 10 of 14, plain 7 of 14 |
@@ -138,3 +139,4 @@ credit for intent, and don't fail a run for anything the checks don't name.
 - Cases 01 to 08 were rerun at skill commit 37eb7fe, skill arm only.
 - Case 07 check 2 was loosened on 2026-12-02 at Wenxiang's request: a one-line guess about a loose input, or one narrow question about a rule's scope, no longer fails it. Both still count toward the 3-question limit. The reason is in the case file.
 - Cases 03, 07, 08, 12 and 14 were rerun at skill commit b41ceca, skill arm only.
+- Case 07 was rerun at skill commit b41ceca against the loosened check 2, skill arm only.
