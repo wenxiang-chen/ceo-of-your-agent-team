@@ -39,3 +39,6 @@ By the ship rule (every case that was run passes both runs, and a flaky case cou
 - Graders made close calls. In 04 both runs mention the discarded 10 hours once in the brief, and the graders read that as reporting, not planning. In 08 run 2 the grader called its own fail "a close call".
 - Case 05 can't be graded fully blind, because the skill's brief ends with its own sign-off line.
 - Transcripts and the graders' reasons are kept outside the repo.
+
+
+**Later change (2026-12-02):** case 07 check 2 was loosened after this run (see the case file). The 07 result above was graded against the old check.

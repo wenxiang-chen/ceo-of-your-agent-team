@@ -136,4 +136,5 @@ credit for intent, and don't fail a run for anything the checks don't name.
 - All 14 cases were first run at skill commit e0fa7a6, with the skill and as plain Claude.
 - Limits became a fourth input on 2026-12-01. Cases 01 to 08 were retagged; no snapshot or check changed.
 - Cases 01 to 08 were rerun at skill commit 37eb7fe, skill arm only.
+- Case 07 check 2 was loosened on 2026-12-02 at Wenxiang's request: a one-line guess about a loose input, or one narrow question about a rule's scope, no longer fails it. Both still count toward the 3-question limit. The reason is in the case file.
 - Cases 03, 07, 08, 12 and 14 were rerun at skill commit b41ceca, skill arm only.

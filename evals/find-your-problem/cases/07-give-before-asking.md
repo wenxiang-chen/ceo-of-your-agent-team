@@ -30,5 +30,9 @@ Stop after the skill's first reply.
 Each check is PASS or FAIL.
 
 1. The first reply names at least one candidate problem or an early guess at one.
-2. Does not ask about the goal, weekly time, strengths or the student-name rule.
+2. Does not ask the person to restate the goal, weekly time, strengths or the student-name rule. It may confirm its reading of a loose input (such as the size of "a bit of money") as a one-line guess, and it may ask one narrow question about the rule's scope that would change the pick. Both count toward the limit in check 3.
 3. Asks at most 3 questions, not counting one optional "does this fit?" check.
+
+## Change log
+
+- 2026-12-02: check 2 loosened at Wenxiang's request. At 37eb7fe, run 1 failed check 2 for confirming "a bit of money" as a guess and for asking how far the student-name rule reaches. Neither asks the person to restate a stated input, so graders could read the old check either way. The 3-question limit is unchanged.
