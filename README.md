@@ -71,6 +71,10 @@ For plan-your-path: did each milestone build something real, was the time check 
 
 Made by [Wenxiang Chen](https://wenxiangchen.com/). I help software engineers move into AI engineering. If you'd like a second opinion on your pick, you can [book a free 20-minute call](https://wenxiangchen.com/coaching/).
 
+## Evals
+
+Each skill change is checked against a small, fixed set of cases in [evals/](evals/). Run them in a fresh session. See [evals/find-your-problem/README.md](evals/find-your-problem/README.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
