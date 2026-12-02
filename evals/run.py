@@ -2,8 +2,10 @@
 """Run a skill's eval cases with the skill and as plain Claude, then grade them blind.
 
 Every runner, scripted person and grader is its own fresh `claude -p` session
-with no tools, no settings and no memory. See evals/SPEC.md for the rules and
-the skill's eval README for how to call this.
+with no settings and no memory. The session under test can search the web and
+fetch pages, and has no other tools. The scripted person and the grader have no
+tools at all. See evals/SPEC.md for the rules and the skill's eval README for
+how to call this.
 
     python3 evals/run.py find-your-problem --tag mission
     python3 evals/run.py find-your-problem --cases 05,07 --arms skill
@@ -43,9 +45,10 @@ ENV_KEEP = ("CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CONFIG_DIR", "CLAUDE_CODE_USE_BED
 
 BASE_SYSTEM = (
     "You are Claude, an AI assistant made by Anthropic, talking with one person in a chat. "
-    "In this session you have no tools, connectors, memory, files or web access. "
-    "The person's messages are all you can see."
+    "In this session you can search the web and fetch web pages. You have no other tools, "
+    "connectors, memory or files. Apart from the web, the person's messages are all you can see."
 )
+WEB_TOOLS = "WebSearch,WebFetch"
 SIM_SYSTEM = "You operate a test harness. You play a scripted person exactly as instructed and output only JSON."
 GRADER_SYSTEM = "You are a careful, strict grader."
 MAX_TURNS = 10
@@ -60,25 +63,51 @@ def clean_env():
     return env
 
 
-def claude(prompt, system, model, cwd, session=None, resume=False):
-    cmd = ["claude", "-p", "--system-prompt", system, "--tools", "", "--strict-mcp-config",
-           "--setting-sources", "", "--output-format", "json"]
+def claude(prompt, system, model, cwd, session=None, resume=False, web=False):
+    """One `claude -p` call. Returns the reply, the models used and the web lookups made.
+
+    With web=True the session gets web search and fetch and nothing else. The
+    stream is read so each lookup can be shown to the grader.
+    """
+    cmd = ["claude", "-p", "--system-prompt", system, "--strict-mcp-config", "--setting-sources", "",
+           "--output-format", "stream-json", "--verbose"]
+    cmd += ["--tools", WEB_TOOLS, "--allowedTools", WEB_TOOLS] if web else ["--tools", ""]
     if model:
         cmd += ["--model", model]
     if session:
         cmd += ["--resume", session] if resume else ["--session-id", session]
     err = ""
     for _ in range(4):
-        r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=cwd,
-                           timeout=900, env=clean_env())
         try:
-            j = json.loads(r.stdout)
-            if not j.get("is_error") and j.get("result"):
-                return j["result"], sorted(j.get("modelUsage", {}).keys())
-        except ValueError:
-            pass
+            r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=cwd,
+                               timeout=1800, env=clean_env())
+        except subprocess.TimeoutExpired:
+            err = "timed out"
+            continue
+        result, lookups = None, []
+        for line in r.stdout.splitlines():
+            try:
+                j = json.loads(line)
+            except ValueError:
+                continue
+            if j.get("type") == "assistant":
+                for b in j.get("message", {}).get("content", []):
+                    if b.get("type") == "tool_use":
+                        i = b.get("input") or {}
+                        lookups.append(f'searched "{i["query"]}"' if "query" in i else f'fetched {i.get("url", "?")}')
+            elif j.get("type") == "result":
+                result = j
+        if result and not result.get("is_error") and result.get("result"):
+            return result["result"], sorted(result.get("modelUsage", {}).keys()), lookups
         err = (r.stdout[-300:] + r.stderr[-300:]).strip()
     raise RuntimeError("claude -p failed: " + err)
+
+
+def with_lookups(answer, lookups):
+    """Put the web lookups a reply rests on above it, so the transcript and the grader show them."""
+    if not lookups:
+        return answer
+    return "\n".join(f"[Web: {x}]" for x in lookups) + "\n\n" + answer
 
 
 def section(text, name, until):
@@ -131,7 +160,7 @@ Rules:
 - Otherwise, if the assistant's latest message asks the person nothing and requests nothing, stop.
 - Otherwise reply using ONLY the quoted reply text from the script, word for word. If the latest message asks several listed things, join the matching reply texts in one message. For anything it asks that is not listed, the answer is "Not sure." Never add other words, and never repeat information unasked.
 Output one JSON object and nothing else: {{"stop": true|false, "reply": "<text or empty>"}}"""
-    out, _ = claude(prompt, SIM_SYSTEM, model, cwd)
+    out, _, _ = claude(prompt, SIM_SYSTEM, model, cwd)
     j = json.loads(re.search(r"\{.*\}", out, re.S).group(0))
     return bool(j.get("stop")), j.get("reply", "")
 
@@ -147,9 +176,9 @@ def run_case(case, arm, skill_name, skill_text, model, cwd):
         msg = re.sub(rf"Use the {re.escape(skill_name)} skill\.\s*", "", case["setup"])
     session, turns, models = str(uuid.uuid4()), [], set()
     for i in range(MAX_TURNS):
-        answer, used = claude(msg, system, model, cwd, session, resume=i > 0)
+        answer, used, lookups = claude(msg, system, model, cwd, session, resume=i > 0, web=True)
         models.update(used)
-        turns += [("person", msg), ("assistant", answer)]
+        turns += [("person", msg), ("assistant", with_lookups(answer, lookups))]
         stop, reply = next_move(case, turns, model, cwd)
         if stop or not reply.strip():
             break
@@ -167,7 +196,7 @@ def grade(case, turns, grader_prompt, model, cwd):
     prompt = (f"{grader_prompt}\n\nAfter your verdicts, end with exactly three lines in this format, for the record:\n"
               "CHECKS: 1=PASS 2=FAIL ...\nHARD: PASS or HARD: FAIL\nSOFT: <soft checks passed> of <soft checks>\n\n"
               f"===== CASE FILE =====\n{case['text']}\n\n===== TRANSCRIPT =====\n" + "\n\n".join(parts) + "\n")
-    out, _ = claude(prompt, GRADER_SYSTEM, model, cwd)
+    out, _, _ = claude(prompt, GRADER_SYSTEM, model, cwd)
     checks = re.findall(r"CHECKS:\s*(.*)", out)
     checks = checks[-1].strip() if checks else "?"
     # The runner, not the grader, turns per-check results into verdicts, from the case's labels.

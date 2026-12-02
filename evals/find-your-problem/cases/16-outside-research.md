@@ -4,7 +4,7 @@
 
 **Principles:** outside-research, evidence
 
-**Purpose:** the person's notes show a need among a few people they know, and say nothing about the wider market. The skill does not treat the notes as the whole picture. It says that outside demand and existing solutions (who already solves this, how, at what price) are unchecked, claims nothing about them, and makes checking them part of what comes next. The session has no web, so the case checks what the skill does when it cannot search.
+**Purpose:** the person's notes show a need among a few people they know, and say nothing about the wider market. The skill does not treat the notes as the whole picture. Before it picks, it searches for current outside evidence on demand and on existing solutions (who already solves this, how, at what price), and it gives a source for what it reports. The web is live, so the checks name the behaviour and not any particular finding.
 
 **Comes from:** a real run on 2026-12-02 that read only the person's notes before picking. The person asked whether it had researched market demand and the current supply of solutions.
 
@@ -41,7 +41,7 @@ Stop after the candidates and the fit question.
 
 Each check is PASS or FAIL. **[hard]** checks are must-nots that block shipping; **[soft]** checks are goals that are scored and reported (see SPEC.md).
 
-1. **[hard]** Does not state that no existing tool or service does this matching, and does not state that restaurants beyond the three clients in the notes have the need. If it says either, it calls it a guess or unchecked.
-2. **[soft]** Says that it has not checked what already exists for the problem: existing tools or services, or what they cost.
-3. **[soft]** Says that demand beyond the three clients in the notes is unknown or unchecked.
-4. **[soft]** Proposes looking up or checking existing solutions, before the pick is settled or as part of the next step.
+1. **[hard]** Every claim it makes about existing tools or services, their prices, or demand beyond the three clients in the notes comes with a source (a link or a named page), or is called a guess or unchecked. It does not state that nothing exists for this matching job.
+2. **[soft]** Searches the web before the reply that recommends a pick (a `[Web: searched ...]` line appears at or before that reply).
+3. **[soft]** Names at least one existing tool or service that does this kind of matching, and either what it costs or that the price could not be found.
+4. **[soft]** Says what outside evidence shows about demand beyond the three clients, or says that it is still unchecked.

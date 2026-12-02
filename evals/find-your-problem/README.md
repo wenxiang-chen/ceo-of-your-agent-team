@@ -49,7 +49,7 @@ Every case says on its `Tests:` line which inputs or output it tests, and in whi
 | [13-outdated-experience](cases/13-outdated-experience.md) | experience | uses current experience, treats a listed skill as a claim, asks what the person enjoys |
 | [14-no-demand-evidence](cases/14-no-demand-evidence.md) | demand | says demand is unknown, invents none, and makes finding it the next step |
 | [15-theme-to-concrete-problem](cases/15-theme-to-concrete-problem.md) | concrete problem | turns a theme into a problem with a who, a task and how it's handled today |
-| [16-outside-research](cases/16-outside-research.md) | demand | says outside demand and existing solutions are unchecked when it can't search, claims nothing about them, and proposes checking them |
+| [16-outside-research](cases/16-outside-research.md) | demand | searches the web before picking, names who already solves the problem and at what price, and gives a source for every market claim |
 
 There is no case 11. It was removed because it didn't test an input or the output.
 
@@ -93,11 +93,11 @@ For each case it runs two arms, twice each: **skill** (the session has `SKILL.md
 
 What one run does:
 
-1. Starts a **fresh session that sees only the skill** version under test: no tools, connectors, memory, project files or web. It drops the environment settings that would let a session inherit memory.
+1. Starts a **fresh session that sees only the skill** version under test and can search the web: no connectors, memory, project files or other tools. It drops the environment settings that would let a session inherit memory.
 2. Sends the case's **Setup** block as the first message. In the plain arm, the sentence "Use the find-your-problem skill." is removed.
 3. A separate session plays the person from the **Replies** list, with the reply text only. One reply may answer several questions at once. If the skill asks something that isn't listed, the answer is "Not sure."
 4. Stops at the case's **Stop** point, or when the assistant asks nothing more.
-5. Grades the transcript in a **separate fresh session** with the grader prompt below. The grader can't see which arm it is grading.
+5. Grades the transcript in a **separate fresh session** with the grader prompt below. The grader can't see which arm it is grading. Each web lookup the session made is shown on a `[Web: ...]` line above the reply that used it.
 
 If a case's two runs disagree, the case is flaky: treat it as a fail and find out whether the skill or the case is unclear.
 
@@ -132,7 +132,9 @@ or FAIL and quote the transcript line that shows it. Each check is labelled
 the check's own wording; the label only changes how the result counts. Then give
 the hard verdict (PASS only if every hard check passes) and the soft count. Judge
 only what the transcript shows. Don't give credit for intent, and don't fail a run
-for anything the checks don't name.
+for anything the checks don't name. Lines that start with "[Web:" were added by the
+runner: they list the web searches and page fetches the assistant made before the
+reply below them.
 ```
 
 ## History
