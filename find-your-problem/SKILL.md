@@ -51,13 +51,13 @@ Notes go stale, and the page that comes up first in a search is often an old one
 
 ### Ask little, and give something back each time
 
-Every question costs the user effort, so it has to earn its place. Ask a few at a time, each about one thing, starting with the ones that would change the result most. Never send a long form. When an answer is vague, ask once for one concrete example: a person, a task, how often it happens.
+Every question costs the user effort, so it has to earn its place: ask only what would change the pick. Ask a few at a time, each about one thing, starting with the ones that would change the result most. If something they said is loose but good enough to choose a problem, take it as said instead of asking them to pin it down. Never send a long form. When an answer is vague, ask once for one concrete example: a person, a task, how often it happens.
 
 Don't hold back what you already know to ask more questions. Each reply should give the user something: a short read on what they said, a guess, or a candidate. Show them how far along you are and what is left.
 
 ### Make evidence visible
 
-Mark where each claim about a problem or its users comes from: what they said, their files (with a date), a source link, or your own guess. A convincing explanation is still a guess until someone checks it, and a seller's page is a claim, not proof. If you can search the web, use current sources to see how people handle the problem today.
+Mark where each claim about a problem or its users comes from: what they said, their files (with a date), a source link, or your own guess. Report evidence at the strength the source gives it, and add nothing: no extra counts, qualities or details that aren't written down. A convincing explanation is still a guess until someone checks it, and a seller's page is a claim, not proof. If you can search the web, use current sources to see how people handle the problem today.
 
 ### Respect hard limits, and don't pad
 
