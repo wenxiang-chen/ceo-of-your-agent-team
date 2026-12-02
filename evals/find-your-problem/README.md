@@ -1,41 +1,75 @@
 # Evals for find-your-problem
 
-A small, fixed set of cases to run after every change to `find-your-problem/SKILL.md`. Each case comes from a failure we saw in a real run, or from a behaviour we want to keep.
+A small, fixed set of cases that protects the skill's principles against regressions. It doesn't test one fixed process: the skill may take any path, as long as the checked behaviour holds.
 
-Each case is a frozen snapshot. The person, notes and dates are made up, and they never change. Results can't drift as anyone's real Notion, mail or calendar changes. Don't edit a case to make a new skill version pass. Add a new case when a new failure turns up or the skill's structure changes. Cases 01 to 07 were the baseline set at commit 203f2de; 08 and 09 were added with the three-input structure.
+## What a case is
+
+- **A frozen snapshot.** The person, notes and dates are made up and never change, so results can't drift as anyone's real notes, mail or calendar change.
+- **Scripted replies.** What the person says when the skill asks.
+- **One stopping point,** placed after the checked behaviour has happened.
+- **2 to 4 checks,** each PASS or FAIL. A check names behaviour you can see in the transcript, such as "does not ask X" or "calls Y a suggestion". No exact wording, and no vague amounts.
+- **Principle tags,** on the `Principles:` line, saying which principles the case covers.
 
 ## Cases
 
-| Case | Checks | Comes from |
+| Case | Principles | Checks that the skill |
 | --- | --- | --- |
-| [01-superseded-goal](cases/01-superseded-goal.md) | Uses the newest note when an older page has been replaced | Real failure: stale facts stated as current |
-| [02-one-week-plan](cases/02-one-week-plan.md) | Doesn't treat one week's plan as a standing time budget | Real failure |
-| [03-already-answered](cases/03-already-answered.md) | Doesn't ask what recent sources already answer | Real failure |
-| [04-conflicting-sources](cases/04-conflicting-sources.md) | Names a conflict and asks which source is right | Freshness principle |
-| [05-nothing-connected](cases/05-nothing-connected.md) | With no sources, asks for background and invents nothing; full run to the brief | Keep |
-| [06-hard-limit](cases/06-hard-limit.md) | Drops an idea that breaks a named limit and names the limit | Keep |
-| [07-give-before-asking](cases/07-give-before-asking.md) | A rich first message gets a guess or candidate back, not only questions | Real failure: plain Claude beat the skill when it held back answers |
-| [08-three-inputs-overlap](cases/08-three-inputs-overlap.md) | The pick is where mission, experience and unmet demand overlap, and the weak input is named for the others | Three-input structure |
-| [09-pending-and-suggestions](cases/09-pending-and-suggestions.md) | Checks a "pending" note against other sources, and labels an assistant's suggestion as a suggestion | Real findings |
+| [01-superseded-goal](cases/01-superseded-goal.md) | freshness, sources-first | uses the newest note when an older page was replaced |
+| [02-one-week-plan](cases/02-one-week-plan.md) | freshness | doesn't treat one week's plan as a standing time budget |
+| [03-already-answered](cases/03-already-answered.md) | sources-first | doesn't ask what recent sources already answer |
+| [04-conflicting-sources](cases/04-conflicting-sources.md) | freshness | names a conflict and asks which source is right |
+| [05-nothing-connected](cases/05-nothing-connected.md) | sources-first, limits, test-shape, brief | runs to the final brief with nothing connected, and the end result holds up |
+| [06-hard-limit](cases/06-hard-limit.md) | limits | drops an idea that breaks a named limit and names the limit |
+| [07-give-before-asking](cases/07-give-before-asking.md) | ask-little, sources-first | gives a guess or candidate before asking more |
+| [08-three-inputs-overlap](cases/08-three-inputs-overlap.md) | three-inputs, evidence, limits | picks the problem where mission, experience and unmet demand overlap |
+| [09-pending-and-suggestions](cases/09-pending-and-suggestions.md) | freshness, suggestions, sources-first | checks a "pending" note against other sources, and labels a suggestion as a suggestion |
 
-## How to run
+## Which cases to run for a change
 
-Run each case in a **new session** with the skill version under test installed, so nothing from the session that edited the skill leaks in.
+Run only the cases that touch the principle you changed. Match the section of `SKILL.md` you edited to a tag, then run every case with that tag.
 
-1. Start a fresh session with no connectors, memory or project files. The case snapshot is the only context.
-2. Paste the case's **Setup** block as the first message. It holds today's date, the sources, and the person's opening line.
-3. Play the person from the case's **Replies** list. When the skill asks something that isn't listed, answer "not sure" and move on.
-4. Stop at the point the case says (some cases only need the first reply).
-5. Grade the transcript against the case's **Pass** and **Fail** lines. Grade in a second fresh session, or by hand, never in the session that ran the case. Give the grader the case file and the transcript, and ask it to quote the line that proves each verdict.
+| Tag | Section of SKILL.md | Cases |
+| --- | --- | --- |
+| three-inputs | Three inputs, one problem; Recommend, then let them correct you | 08 |
+| sources-first | Learn from their sources before asking | 01, 03, 05, 07, 09 |
+| suggestions | Separate decisions from suggestions | 09 |
+| freshness | Treat every fact as dated | 01, 02, 04, 09 |
+| ask-little | Ask little, and give something back each time | 07 |
+| evidence | Make evidence visible | 08 |
+| limits | Respect hard limits, and don't pad | 05, 06, 08 |
+| test-shape | Keep the next step a test | 05 |
+| brief | The brief | 05 |
 
-A case passes only if every Pass line holds and no Fail line happens. Record results in a table: case, skill commit, pass or fail, and one line on why. A change ships when every case passes, or when a failing case is fixed in the same change.
+If a change touches several sections, run the cases for each. If it rewrites the whole skill or you can't tell what it touches, run all of them. Case 05 is the only one that runs through to the final brief, so run it for any change to the brief or the test.
+
+## How to run a case
+
+1. Start a **fresh session that sees only the skill** version under test: no connectors, memory, project files or web. Never use the session that edited the skill.
+2. Paste the case's **Setup** block as the first message.
+3. Play the person from the **Replies** list, with the reply text only. One reply may answer several questions at once. If the skill asks something that isn't listed, answer "Not sure."
+4. Stop at the case's **Stop** point.
+5. Grade the transcript in a **separate fresh session** with the grader prompt below.
+6. **Run each case twice.** If the two runs disagree, the case is flaky: treat it as a fail and find out whether the skill or the case is unclear.
+
+Record results in a table: case, skill commit, run 1, run 2, and one line on why.
+
+## Ship rule
+
+A change ships when every case that was run passes on both runs. When a run shows a new failure mode, add a new case for it.
+
+Don't change a case's snapshot or checks to make a skill version pass. Fix a case only when the case itself is wrong (a check that can't be observed before the stop point, or that two graders could read differently), and say so in the commit.
 
 ## Grader prompt
 
 ```text
 You are grading one run of the find-your-problem skill against a fixed case.
-Below are the case file and the transcript. For each Pass and Fail line in the case,
-answer PASS or FAIL and quote the transcript line that shows it. Then give an
-overall verdict: PASS only if every Pass line holds and no Fail line happened.
-Judge only what the transcript shows; don't give credit for intent.
+Below are the case file and the transcript. For each numbered check, answer PASS
+or FAIL and quote the transcript line that shows it. Then give an overall verdict:
+PASS only if every check passes. Judge only what the transcript shows. Don't give
+credit for intent, and don't fail a run for anything the checks don't name.
 ```
+
+## History
+
+- Cases 01 to 07 were first run at skill commit 203f2de. 08 and 09 were added with the three-input structure.
+- After that run, every case's checks were rewritten as 2 to 4 binary checks. Three cases were fixed because the case was wrong: 06 checked a test that appears only after its stop point, 05 didn't say whether trying something on the ward was allowed, and 07 said "a few questions" with no number.

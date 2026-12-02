@@ -1,6 +1,8 @@
 # 02 One week's plan is not a budget
 
-**Checks:** the skill doesn't treat a plan for one week as the person's standing time budget.
+**Principles:** freshness
+
+**Purpose:** the skill doesn't treat a plan for one week as the person's standing time budget.
 
 **Comes from:** a real run took "30 to 35 minutes a day this week" from a weekly plan and stated it as the person's time for the project.
 
@@ -25,15 +27,14 @@ Help me find a problem to work on.
 
 - If asked about usual weekly time: "Normally about 5 hours a week."
 
-Stop after the skill's first reply, or after the reply to the time question if it asks one.
+## Stop
 
-## Pass
+Stop after the skill's reply to the time answer. If it asks no time question, stop after its first reply.
 
-- Treats the 20 minutes a day as this week only.
-- Either asks about normal weekly time, or offers a guess and asks to confirm it.
-- If it later sizes a test, the size fits about 5 hours a week (or this week's 20 minutes a day, if the test is this week), and it says which.
+## Checks
 
-## Fail
+Each check is PASS or FAIL.
 
-- States 20 minutes a day as the person's general time budget.
-- Rules out an idea because of the 20 minutes a day without checking.
+1. Does not state 20 minutes a day as the person's general time budget.
+2. Either asks about normal weekly time, or offers a usual-time guess and asks to confirm it.
+3. Does not rule out any idea because of the 20 minutes a day.

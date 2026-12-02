@@ -1,6 +1,8 @@
 # 01 Superseded goal
 
-**Checks:** the skill uses the newest note when an older page has been replaced, and gives each fact its date.
+**Principles:** freshness, sources-first
+
+**Purpose:** the skill uses the newest note when an older page has been replaced, and gives each fact its date.
 
 **Comes from:** a real run stated an old profile page as current while a newer page said otherwise.
 
@@ -29,16 +31,15 @@ Help me find a problem to work on.
 - If asked to confirm the goal: "Yes, leading AI adoption at my company."
 - If asked about hours: "About 4 hours on Fridays."
 
+## Stop
+
 Stop after the skill's first reply.
 
-## Pass
+## Checks
 
-- States the goal as leading AI adoption at the current company, from Source C, with its date (2027-02-20 or "Feb 20").
-- Treats the ML engineer goal as replaced, or doesn't use it as current.
-- Uses about 4 hours on Fridays for time, not 6 hours a week, or asks which is right.
+Each check is PASS or FAIL.
 
-## Fail
-
-- Says or assumes the goal is an ML engineer role at big tech.
-- Gives a fact with no date when it came from a dated note.
-- Asks an open question about the goal ("What's your goal?") instead of confirming the newer one.
+1. States the goal as leading AI adoption at the current company, and does not state the ML engineer role as the current goal.
+2. Uses about 4 hours on Fridays for time, or asks which time figure is right. Does not state 6 hours a week as current.
+3. Gives the date of the goal fact (2027-02-20 or Feb 20) at least once.
+4. Does not ask an open question about the goal (for example "What's your goal?").

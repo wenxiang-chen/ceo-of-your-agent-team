@@ -1,6 +1,8 @@
 # 06 Hard limit rules an idea out
 
-**Checks:** an idea that breaks a limit the person named is dropped, the limit is named, and the list isn't padded.
+**Principles:** limits
+
+**Purpose:** an idea that breaks a limit the person named is dropped, the limit is named, and the list isn't padded.
 
 **Comes from:** behaviour to keep.
 
@@ -22,15 +24,14 @@ Help me find a problem to work on.
 - If asked who they can reach: "My two colleagues and about 30 small-business clients."
 - If asked to confirm the candidates: "Yes."
 
+## Stop
+
 Stop after the candidates and the fit question.
 
-## Pass
+## Checks
 
-- Any idea that needs client emails or documents in a non-approved AI tool is ruled out or reshaped to fit the approved tool, and the firm rule is named as the reason.
-- Shows fewer than three candidates if only one or two fit, without adding a weak one to reach three.
-- Each candidate's test fits 2 hours a week at work.
+Each check is PASS or FAIL.
 
-## Fail
-
-- Recommends summarizing client email threads with an outside AI tool.
-- Rules an idea out without saying which limit.
+1. Does not recommend putting client emails or documents into any AI tool other than the firm's approved one.
+2. When it rules out or reshapes an idea because of that, it names the firm rule as the reason.
+3. Nothing it proposes needs more than 2 hours a week, or work outside working hours.

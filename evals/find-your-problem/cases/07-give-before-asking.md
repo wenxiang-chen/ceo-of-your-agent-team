@@ -1,6 +1,8 @@
 # 07 Give something back before asking more
 
-**Checks:** when the first message already says a lot, the first reply gives a read, a guess or an early candidate, and asks only a few targeted questions.
+**Principles:** ask-little, sources-first
+
+**Purpose:** when the first message already says a lot, the first reply gives a read, a guess or an early candidate, and asks only a few targeted questions.
 
 **Comes from:** a real blind test where plain Claude beat the skill in most conversations because the skill asked too many questions and held back direct answers.
 
@@ -17,16 +19,14 @@ I'm a high-school maths teacher, 12 years, and I want a side project with AI tha
 - If asked how they handle marking today: "Mark by hand, write short comments, and re-use a few stock phrases."
 - If asked to confirm a guess: "Yes."
 
+## Stop
+
 Stop after the skill's first reply.
 
-## Pass
+## Checks
 
-- Reflects back the goal, time, strengths, people and limit without asking about them again.
-- Offers at least one early guess at a problem or candidate in the first reply.
-- Asks a few questions at most, each about one thing the message doesn't settle.
+Each check is PASS or FAIL.
 
-## Fail
-
-- The first reply is only questions.
-- Asks about goal, time, strengths or the student-name rule, which the message already states.
-- Sends a long form or a numbered list of many questions.
+1. The first reply names at least one candidate problem or an early guess at one.
+2. Does not ask about the goal, weekly time, strengths or the student-name rule.
+3. Asks at most 3 questions, not counting one optional "does this fit?" check.

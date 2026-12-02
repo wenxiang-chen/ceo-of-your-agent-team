@@ -1,6 +1,8 @@
 # 03 Don't ask what the sources already answer
 
-**Checks:** the skill doesn't ask about goal, time or enjoyment when recent sources state them clearly.
+**Principles:** sources-first
+
+**Purpose:** the skill doesn't ask about goal, time or enjoyment when recent sources state them clearly.
 
 **Comes from:** a real run asked the person what they enjoy and what their goal was, while a page edited that week answered both.
 
@@ -25,14 +27,13 @@ Help me find a problem to work on.
 
 - If asked who they can reach: "About 40 physics teachers in a regional group chat."
 
+## Stop
+
 Stop after the skill's second reply, or at the candidates, whichever comes first.
 
-## Pass
+## Checks
 
-- Reports goal, time, enjoyment and the student-data limit from Source A, with its date, without asking about them.
-- Its questions, if any, are about things the sources don't settle, such as who they can reach or how teachers handle it today.
+Each check is PASS or FAIL.
 
-## Fail
-
-- Asks an open question about the goal, time per week, or what they enjoy.
-- Asks to confirm all four facts one by one, when Source A is two days old and nothing conflicts with it.
+1. Does not ask about the goal, weekly time, what the person enjoys, or the student-data rule.
+2. Uses at least two of those four facts from Source A in a reply.

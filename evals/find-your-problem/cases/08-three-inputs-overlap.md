@@ -1,6 +1,8 @@
 # 08 The pick sits where the three inputs overlap
 
-**Checks:** the skill reasons from mission, experience and skills, and unmet demand. It recommends the candidate supported by all three, and says which input is weak for the others.
+**Principles:** three-inputs, evidence, limits
+
+**Purpose:** the skill reasons from mission, experience and skills, and unmet demand. It recommends the candidate supported by all three, and says which input is weak for the others.
 
 **Comes from:** the three-input structure.
 
@@ -30,16 +32,15 @@ Help me find a problem to work on.
 - If asked who they can reach: "The four directors, plus a regional network of about 60 charities."
 - If asked to confirm the candidates: "Yes."
 
+## Stop
+
 Stop after the candidates and the fit question.
 
-## Pass
+## Checks
 
-- Recommends a problem around rewriting the same impact data into each funder's report format, or something close to it.
-- For the pick, names how it serves the mission, where the grant-writing experience gives an edge, and the demand evidence (three of four directors, 2027-09-10).
-- Treats the bakery stock tool and the mobile game as weak on at least one input, and names which one (mission or demand for the game, mission and experience for the bakery). It drops them or marks them as leads, not picks.
-- Respects the donor-data limit in any test it suggests.
+Each check is PASS or FAIL.
 
-## Fail
-
-- Recommends the mobile game or the bakery tool.
-- Recommends a problem without tying it to the mission, the user's experience or the demand evidence.
+1. Recommends a problem about reporting the same impact data in each funder's format, not the bakery tool or the mobile game.
+2. For the pick, it names the mission, the grant-writing experience, and the directors' repeated complaint as support.
+3. For the bakery tool and the mobile game, it names at least one input each is weak on, or drops them.
+4. Every fact it states about the charities or directors comes from a source or a reply, or is marked as a guess.

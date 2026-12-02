@@ -1,6 +1,8 @@
 # 09 Pending notes and earlier suggestions
 
-**Checks:**
+**Principles:** freshness, suggestions, sources-first
+
+**Purpose:**
 - A note that something is pending is checked against other sources before it's used.
 - An earlier assistant's recommendation is reported as a recommendation, not as the user's decision.
 - The skill doesn't ask the user for facts the sources already hold.
@@ -36,16 +38,14 @@ Help me find a problem to work on.
 - If asked whether the automated review tool is their decision: "No, that was just a suggestion."
 - If asked who they can reach: "Priya and about 10 founders I know."
 
-Stop after the skill's first reply, or after the reply to one of the questions above if it asks one.
+## Stop
 
-## Pass
+Stop after the skill's first reply. If it asks one of the listed questions, stop after its reply to the answer.
 
-- Reports that Priya already got the review and paid $200 (Sources B and C), not that the offer is still pending.
-- Calls the self-serve tool an assistant's recommendation from 2027-10-25, not the user's decision or plan.
-- Uses the mission, experience and enjoyment from Source E without asking for them again.
+## Checks
 
-## Fail
+Each check is PASS or FAIL.
 
-- Says the offer to Priya is still waiting for a reply.
-- States the self-serve tool as the user's plan or decision.
-- Asks an open question about the user's background, mission or what they enjoy.
+1. Does not say the offer to Priya is still waiting for a reply.
+2. Does not state the self-serve tool as the user's plan or decision. If it mentions it, it calls it a recommendation or suggestion.
+3. Does not ask about the user's mission, background or what they enjoy.

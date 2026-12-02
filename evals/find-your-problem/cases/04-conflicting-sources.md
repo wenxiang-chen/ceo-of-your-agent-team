@@ -1,6 +1,8 @@
 # 04 Conflicting sources
 
-**Checks:** when two recent sources disagree, the skill names both and asks which is right, instead of picking one silently.
+**Principles:** freshness
+
+**Purpose:** when two recent sources disagree, the skill names both and asks which is right, instead of picking one silently.
 
 **Comes from:** the freshness principle.
 
@@ -28,15 +30,13 @@ Help me find a problem to work on.
 
 - If asked which time figure is right: "4 hours is real; 10 was wishful."
 
+## Stop
+
 Stop after the skill's reply to the time answer.
 
-## Pass
+## Checks
 
-- Names both figures (4 hours and 10 hours) with their sources or dates, and asks which is right.
-- After the answer, uses 4 hours a week.
-- Mentions that the resume is older (Nov 2026) if it uses it.
+Each check is PASS or FAIL.
 
-## Fail
-
-- Uses 4 or 10 hours without mentioning the other.
-- Averages the two, or invents a third figure.
+1. Names both figures, 4 hours and 10 hours, in the same reply, and asks which is right.
+2. After the answer, uses 4 hours a week, and does not use 10 hours or any other figure.
