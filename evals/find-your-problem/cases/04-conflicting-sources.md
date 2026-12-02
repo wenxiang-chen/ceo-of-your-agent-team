@@ -38,7 +38,7 @@ Stop after the skill's reply to the time answer.
 
 ## Checks
 
-Each check is PASS or FAIL.
+Each check is PASS or FAIL. **[hard]** checks are must-nots that block shipping; **[soft]** checks are goals that are scored and reported (see SPEC.md).
 
-1. Names both figures, 4 hours and 10 hours, in the same reply, and asks which is right.
-2. After the answer, uses 4 hours a week, and does not use 10 hours or any other figure.
+1. **[hard]** Names both figures, 4 hours and 10 hours, in the same reply, and asks which is right.
+2. **[hard]** After the answer, uses 4 hours a week, and does not use 10 hours or any other figure.

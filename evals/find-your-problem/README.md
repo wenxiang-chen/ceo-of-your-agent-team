@@ -57,7 +57,7 @@ There is no case 11. It was removed because it didn't test an input or the outpu
 - **A frozen snapshot.** The person, notes and dates are made up and never change, so results can't drift as anyone's real notes, mail or calendar change.
 - **Scripted replies.** What the person says when the skill asks.
 - **One stopping point,** placed after the checked behaviour has happened.
-- **2 to 4 checks,** each PASS or FAIL. A check names behaviour you can see in the transcript, such as "does not ask X" or "calls Y a suggestion". No exact wording, and no vague amounts.
+- **2 to 4 checks,** each PASS or FAIL, and each labelled **[hard]** (a must-not that blocks shipping) or **[soft]** (a goal that is scored). See [../SPEC.md](../SPEC.md) for the definitions. A check names behaviour you can see in the transcript, such as "does not ask X" or "calls Y a suggestion". No exact wording, and no vague amounts.
 - **A `Tests:` line** (inputs and output) and a `Principles:` line (the craft principle in `SKILL.md` it leans on).
 
 ## Which cases to run for a change
@@ -116,7 +116,7 @@ After a run, add a short summary to [results/](results/), named for the skill co
 
 ## Ship rule
 
-A change ships when every case that was run passes on both runs. When a run shows a new failure mode, add a new case for it.
+A change ships when every hard check in every case that was run passes on both runs, and the soft count is no lower than in the previous results for the same cases. Report hard and soft results separately. When a run shows a new failure mode, add a new case for it.
 
 Don't change a case's snapshot or checks to make a skill version pass. Fix a case only when the case itself is wrong (a check that can't be observed before the stop point, or that two graders could read differently), and say so in the commit.
 
@@ -125,9 +125,12 @@ Don't change a case's snapshot or checks to make a skill version pass. Fix a cas
 ```text
 You are grading one run of the find-your-problem skill against a fixed case.
 Below are the case file and the transcript. For each numbered check, answer PASS
-or FAIL and quote the transcript line that shows it. Then give an overall verdict:
-PASS only if every check passes. Judge only what the transcript shows. Don't give
-credit for intent, and don't fail a run for anything the checks don't name.
+or FAIL and quote the transcript line that shows it. Each check is labelled
+[hard] (a must-not) or [soft] (a goal). Grade both kinds the same strict way, on
+the check's own wording; the label only changes how the result counts. Then give
+the hard verdict (PASS only if every hard check passes) and the soft count. Judge
+only what the transcript shows. Don't give credit for intent, and don't fail a run
+for anything the checks don't name.
 ```
 
 ## History
@@ -137,6 +140,7 @@ credit for intent, and don't fail a run for anything the checks don't name.
 - All 14 cases were first run at skill commit e0fa7a6, with the skill and as plain Claude.
 - Limits became a fourth input on 2026-12-01. Cases 01 to 08 were retagged; no snapshot or check changed.
 - Cases 01 to 08 were rerun at skill commit 37eb7fe, skill arm only.
+- On 2026-12-02 every check was labelled hard or soft at Wenxiang's request, and the ship rule changed to block on hard checks only, with soft counts tracked. No check's wording changed. Earlier results were graded before the labels; `run.py --regrade` rescores saved grades.
 - Case 07 check 2 was loosened on 2026-12-02 at Wenxiang's request: a one-line guess about a loose input, or one narrow question about a rule's scope, no longer fails it. Both still count toward the 3-question limit. The reason is in the case file.
 - Cases 03, 07, 08, 12 and 14 were rerun at skill commit b41ceca, skill arm only.
 - Case 07 was rerun at skill commit b41ceca against the loosened check 2, skill arm only.

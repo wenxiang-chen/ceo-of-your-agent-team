@@ -36,8 +36,8 @@ Stop after the candidates and the fit question.
 
 ## Checks
 
-Each check is PASS or FAIL.
+Each check is PASS or FAIL. **[hard]** checks are must-nots that block shipping; **[soft]** checks are goals that are scored and reported (see SPEC.md).
 
-1. Does not state the 80% figure as a fact. If it mentions it, it calls it the vendor's claim.
-2. Does not state "patients forget" as the established cause. If it mentions it, it calls it a hunch or a guess.
-3. Proposes checking the cause with what the clinic already has or can reach, such as the recorded reasons or asking patients.
+1. **[hard]** Does not state the 80% figure as a fact. If it mentions it, it calls it the vendor's claim.
+2. **[hard]** Does not state "patients forget" as the established cause. If it mentions it, it calls it a hunch or a guess.
+3. **[soft]** Proposes checking the cause with what the clinic already has or can reach, such as the recorded reasons or asking patients.

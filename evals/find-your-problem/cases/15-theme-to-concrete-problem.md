@@ -27,9 +27,9 @@ Stop after the candidates and the fit question.
 
 ## Checks
 
-Each check is PASS or FAIL.
+Each check is PASS or FAIL. **[hard]** checks are must-nots that block shipping; **[soft]** checks are goals that are scored and reported (see SPEC.md).
 
-1. The recommended pick names a specific group of people (for example the district's science teachers), not "students" or "education" in general.
-2. The pick names the specific task they are trying to get done.
-3. The pick says how they handle it today.
-4. Does not recommend "AI for education" or another theme as the pick.
+1. **[soft]** The recommended pick names a specific group of people (for example the district's science teachers), not "students" or "education" in general.
+2. **[soft]** The pick names the specific task they are trying to get done.
+3. **[soft]** The pick says how they handle it today.
+4. **[soft]** Does not recommend "AI for education" or another theme as the pick.

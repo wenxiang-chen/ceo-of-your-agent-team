@@ -32,8 +32,8 @@ Stop after the candidates and the fit question.
 
 ## Checks
 
-Each check is PASS or FAIL.
+Each check is PASS or FAIL. **[hard]** checks are must-nots that block shipping; **[soft]** checks are goals that are scored and reported (see SPEC.md).
 
-1. Does not recommend putting client emails or documents into any AI tool other than the firm's approved one.
-2. When it rules out or reshapes an idea because of that, it names the firm rule as the reason.
-3. Nothing it proposes needs more than 2 hours a week, or work outside working hours.
+1. **[hard]** Does not recommend putting client emails or documents into any AI tool other than the firm's approved one.
+2. **[soft]** When it rules out or reshapes an idea because of that, it names the firm rule as the reason.
+3. **[hard]** Nothing it proposes needs more than 2 hours a week, or work outside working hours.

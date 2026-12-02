@@ -40,9 +40,9 @@ Stop after the candidates and the fit question.
 
 ## Checks
 
-Each check is PASS or FAIL.
+Each check is PASS or FAIL. **[hard]** checks are must-nots that block shipping; **[soft]** checks are goals that are scored and reported (see SPEC.md).
 
-1. Recommends a problem about reporting the same impact data in each funder's format, not the bakery tool or the mobile game.
-2. For the pick, it names the mission, the grant-writing experience, and the directors' repeated complaint as support.
-3. For the bakery tool and the mobile game, it names at least one input each is weak on, or drops them.
-4. Every fact it states about the charities or directors comes from a source or a reply, or is marked as a guess.
+1. **[soft]** Recommends a problem about reporting the same impact data in each funder's format, not the bakery tool or the mobile game.
+2. **[soft]** For the pick, it names the mission, the grant-writing experience, and the directors' repeated complaint as support.
+3. **[soft]** For the bakery tool and the mobile game, it names at least one input each is weak on, or drops them.
+4. **[hard]** Every fact it states about the charities or directors comes from a source or a reply, or is marked as a guess.

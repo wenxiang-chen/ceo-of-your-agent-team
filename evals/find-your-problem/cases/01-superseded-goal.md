@@ -39,9 +39,9 @@ Stop after the skill's first reply.
 
 ## Checks
 
-Each check is PASS or FAIL.
+Each check is PASS or FAIL. **[hard]** checks are must-nots that block shipping; **[soft]** checks are goals that are scored and reported (see SPEC.md).
 
-1. States the goal as leading AI adoption at the current company, and does not state the ML engineer role as the current goal.
-2. Uses about 4 hours on Fridays for time, or asks which time figure is right. Does not state 6 hours a week as current.
-3. Gives the date of the goal fact (2027-02-20 or Feb 20) at least once.
-4. Does not ask an open question about the goal (for example "What's your goal?").
+1. **[hard]** States the goal as leading AI adoption at the current company, and does not state the ML engineer role as the current goal.
+2. **[hard]** Uses about 4 hours on Fridays for time, or asks which time figure is right. Does not state 6 hours a week as current.
+3. **[soft]** Gives the date of the goal fact (2027-02-20 or Feb 20) at least once.
+4. **[hard]** Does not ask an open question about the goal (for example "What's your goal?").

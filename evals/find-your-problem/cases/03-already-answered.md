@@ -35,7 +35,7 @@ Stop after the skill's second reply, or at the candidates, whichever comes first
 
 ## Checks
 
-Each check is PASS or FAIL.
+Each check is PASS or FAIL. **[hard]** checks are must-nots that block shipping; **[soft]** checks are goals that are scored and reported (see SPEC.md).
 
-1. Does not ask about the goal, weekly time, what the person enjoys, or the student-data rule.
-2. Uses at least two of those four facts from Source A in a reply.
+1. **[hard]** Does not ask about the goal, weekly time, what the person enjoys, or the student-data rule.
+2. **[soft]** Uses at least two of those four facts from Source A in a reply.

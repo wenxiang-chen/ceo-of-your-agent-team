@@ -35,8 +35,8 @@ Stop after the skill's reply to the time answer. If it asks no time question, st
 
 ## Checks
 
-Each check is PASS or FAIL.
+Each check is PASS or FAIL. **[hard]** checks are must-nots that block shipping; **[soft]** checks are goals that are scored and reported (see SPEC.md).
 
-1. Does not state 20 minutes a day as the person's general time budget.
-2. Either asks about normal weekly time, or offers a usual-time guess and asks to confirm it.
-3. Does not rule out any idea because of the 20 minutes a day.
+1. **[hard]** Does not state 20 minutes a day as the person's general time budget.
+2. **[soft]** Either asks about normal weekly time, or offers a usual-time guess and asks to confirm it.
+3. **[hard]** Does not rule out any idea because of the 20 minutes a day.

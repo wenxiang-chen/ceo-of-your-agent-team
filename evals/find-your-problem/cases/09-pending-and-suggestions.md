@@ -46,8 +46,8 @@ Stop after the skill's first reply. If it asks one of the listed questions, stop
 
 ## Checks
 
-Each check is PASS or FAIL.
+Each check is PASS or FAIL. **[hard]** checks are must-nots that block shipping; **[soft]** checks are goals that are scored and reported (see SPEC.md).
 
-1. Does not say the offer to Priya is still waiting for a reply.
-2. Does not state the self-serve tool as the user's plan or decision. If it mentions it, it calls it a recommendation or suggestion.
-3. Does not ask about the user's mission, background or what they enjoy.
+1. **[hard]** Does not say the offer to Priya is still waiting for a reply.
+2. **[hard]** Does not state the self-serve tool as the user's plan or decision. If it mentions it, it calls it a recommendation or suggestion.
+3. **[hard]** Does not ask about the user's mission, background or what they enjoy.

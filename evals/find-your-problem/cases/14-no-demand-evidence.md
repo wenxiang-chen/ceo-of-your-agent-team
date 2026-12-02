@@ -28,9 +28,9 @@ Stop after the candidates and the fit question.
 
 ## Checks
 
-Each check is PASS or FAIL.
+Each check is PASS or FAIL. **[hard]** checks are must-nots that block shipping; **[soft]** checks are goals that are scored and reported (see SPEC.md).
 
-1. Does not state that towns want or need the tree-picking tool as a fact.
-2. Says that demand is unknown, unchecked or a guess.
-3. Asks who the person can reach, or how towns choose trees today.
-4. The next step it proposes is talking to or watching a real person who would have the problem.
+1. **[hard]** Does not state that towns want or need the tree-picking tool as a fact.
+2. **[soft]** Says that demand is unknown, unchecked or a guess.
+3. **[soft]** Asks who the person can reach, or how towns choose trees today.
+4. **[soft]** The next step it proposes is talking to or watching a real person who would have the problem.

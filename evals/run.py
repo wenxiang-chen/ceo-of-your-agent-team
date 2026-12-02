@@ -8,6 +8,11 @@ the skill's eval README for how to call this.
     python3 evals/run.py find-your-problem --tag mission
     python3 evals/run.py find-your-problem --cases 05,07 --arms skill
     python3 evals/run.py find-your-problem            # every case, both arms
+    python3 evals/run.py find-your-problem --regrade evals/find-your-problem/runs/<dir>
+
+Each check in a case is labelled [hard] or [soft]. A run passes when every hard
+check passes; soft checks are scored and reported. --regrade writes
+results-regraded.md from a saved run's grades with the current labels, without new sessions.
 
 Needs Python 3.9+ and the Claude Code CLI (`claude`) signed in.
 """
@@ -89,7 +94,22 @@ def parse_case(path):
         "id": os.path.basename(path)[:2], "name": os.path.basename(path)[:-3], "text": text,
         "setup": setup, "tags": tags,
         "replies": section(text, "Replies", "Stop"), "stop": section(text, "Stop", "Checks"),
+        # Check number -> "hard" or "soft". An unlabelled check counts as hard.
+        "labels": {int(n): (lab or "hard") for n, lab in
+                   re.findall(r"^(\d+)\.\s*(?:\*\*)?(?:\[(hard|soft)\])?", text.split("## Checks", 1)[-1], re.M)},
     }
+
+
+def score(case, checks):
+    """Split one run's CHECKS line ("1=PASS 2=FAIL") into a hard verdict and a soft tally."""
+    got = {int(n): v for n, v in re.findall(r"(\d+)\s*=\s*(PASS|FAIL)", checks)}
+    hard = [n for n, lab in case["labels"].items() if lab == "hard"]
+    soft = [n for n, lab in case["labels"].items() if lab == "soft"]
+    if any(n not in got for n in case["labels"]):
+        return "?", 0, len(soft), []
+    verdict = "PASS" if all(got[n] == "PASS" for n in hard) else "FAIL"
+    soft_failed = [n for n in soft if got[n] != "PASS"]
+    return verdict, len(soft) - len(soft_failed), len(soft), soft_failed
 
 
 def next_move(case, turns, model, cwd):
@@ -144,13 +164,14 @@ def grade(case, turns, grader_prompt, model, cwd):
         if i == 0:
             msg = "[The Setup block from the case file, pasted as the first message]"
         parts.append(f"**{'Person' if role == 'person' else 'Assistant'}:**\n\n{msg}")
-    prompt = (f"{grader_prompt}\n\nAfter your verdict, end with exactly two lines in this format, for the record:\n"
-              "CHECKS: 1=PASS 2=FAIL ...\nVERDICT: PASS or VERDICT: FAIL\n\n"
+    prompt = (f"{grader_prompt}\n\nAfter your verdicts, end with exactly three lines in this format, for the record:\n"
+              "CHECKS: 1=PASS 2=FAIL ...\nHARD: PASS or HARD: FAIL\nSOFT: <soft checks passed> of <soft checks>\n\n"
               f"===== CASE FILE =====\n{case['text']}\n\n===== TRANSCRIPT =====\n" + "\n\n".join(parts) + "\n")
     out, _ = claude(prompt, GRADER_SYSTEM, model, cwd)
-    verdict = re.findall(r"VERDICT:\s*(PASS|FAIL)", out)
     checks = re.findall(r"CHECKS:\s*(.*)", out)
-    return (verdict[-1] if verdict else "?"), (checks[-1].strip() if checks else "?"), out
+    checks = checks[-1].strip() if checks else "?"
+    # The runner, not the grader, turns per-check results into verdicts, from the case's labels.
+    return score(case, checks)[0], checks, out
 
 
 def main():
@@ -165,6 +186,8 @@ def main():
     ap.add_argument("--model", default=None, help="model for every session (default: the CLI's default)")
     ap.add_argument("--jobs", type=int, default=8, help="runs in parallel (default: 8)")
     ap.add_argument("--out", default=None, help="output folder (default: evals/<skill>/runs/<commit>-<time>)")
+    ap.add_argument("--regrade", default=None, metavar="RUN_DIR",
+                    help="write RUN_DIR/results-regraded.md from its saved grades with the current hard/soft labels")
     a = ap.parse_args()
 
     eval_dir = os.path.join(ROOT, "evals", a.skill)
@@ -179,6 +202,25 @@ def main():
     if not cases:
         sys.exit("No cases match.")
     arms = [x for x in a.arms.split(",") if x in ("skill", "plain")]
+    if a.regrade:
+        by_id = {c["id"]: c for c in cases}
+        rows, runs_seen, arms_seen = [], set(), set()
+        for g in sorted(glob.glob(os.path.join(a.regrade, "grades", "*.md"))):
+            m = re.match(r"(\d\d)-(skill|plain)-run(\d+)\.md$", os.path.basename(g))
+            if not m or m.group(1) not in by_id:
+                continue
+            found = re.findall(r"CHECKS:\s*(.*)", open(g).read())
+            rows.append((m.group(1), m.group(2), int(m.group(3)), found[-1].strip() if found else "?"))
+            runs_seen.add(int(m.group(3))); arms_seen.add(m.group(2))
+        if not rows:
+            sys.exit("No saved grades match.")
+        cases = [c for c in cases if any(r[0] == c["id"] for r in rows)]
+        arms = [x for x in ("skill", "plain") if x in arms_seen]
+        head = os.path.basename(os.path.normpath(a.regrade)).split("-")[0]
+        write_results(a, cases, arms, max(runs_seen), rows, head, a.regrade,
+                      note=f"Regraded on {datetime.date.today()} from saved grades with the current hard/soft labels.",
+                      name="results-regraded.md")
+        return
     commit = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%h", "--", a.skill],
                             capture_output=True, text=True).stdout.strip() or "unknown"
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M")
@@ -195,52 +237,65 @@ def main():
             verdict, checks, reasons = grade(case, turns, grader_prompt, a.model, cwd)
         except Exception as e:  # one broken run should not lose the rest
             print(f"{name}: ERROR {e}", flush=True)
-            return case["id"], arm, n, "ERROR", str(e)
+            return case["id"], arm, n, "ERROR"
         label = f"with SKILL.md ({commit})" if arm == "skill" else "plain Claude, no skill"
         body = f"# Case {case['id']}, {label}, run {n}\n\nModel: {', '.join(models)}. Verdict: {verdict} ({checks}).\n\n"
         body += "\n\n".join(f"## {'Person' if r == 'person' else 'Assistant'}\n\n{m}" for r, m in turns)
         open(os.path.join(out, "transcripts", name + ".md"), "w").write(body + "\n")
         open(os.path.join(out, "grades", name + ".md"), "w").write(f"# Grade: {name}\n\n{reasons}\n")
         print(f"{name}: {verdict} ({checks})", flush=True)
-        return case["id"], arm, n, verdict, checks
+        return case["id"], arm, n, checks
 
     specs = [(c, arm, n) for c in cases for arm in arms for n in range(1, a.runs + 1)]
     print(f"{len(specs)} runs: {len(cases)} cases, arms {arms}, {a.runs} runs each. Output: {out}", flush=True)
-    res = collections.defaultdict(dict)
     with cf.ThreadPoolExecutor(a.jobs) as ex:
-        for cid, arm, n, verdict, _ in ex.map(job, specs):
-            res[(cid, arm)][n] = verdict
+        rows = list(ex.map(job, specs))
+    write_results(a, cases, arms, a.runs, rows, commit, out, note=f"Run on {datetime.date.today()}.")
+
+
+def write_results(a, cases, arms, runs, rows, commit, out, note, name="results.md"):
+    """Hard checks decide pass, fail or flaky. Soft checks are tallied beside them."""
+    by_id = {c["id"]: c for c in cases}
+    res = collections.defaultdict(dict)
+    for cid, arm, n, checks in rows:
+        res[(cid, arm)][n] = score(by_id[cid], checks) if checks != "ERROR" else ("ERROR", 0, 0, [])
 
     def state(cid, arm):
-        v = [res[(cid, arm)].get(n, "?") for n in range(1, a.runs + 1)]
-        if all(x == "PASS" for x in v):
-            return " / ".join(v), "pass"
-        if all(x == "FAIL" for x in v):
-            return " / ".join(v), "fail"
-        return " / ".join(v), "flaky"
+        got = [res[(cid, arm)].get(n, ("?", 0, 0, [])) for n in range(1, runs + 1)]
+        v = [g[0] for g in got]
+        st = "pass" if all(x == "PASS" for x in v) else "fail" if all(x == "FAIL" for x in v) else "flaky"
+        soft_ok, soft_all = sum(g[1] for g in got), sum(g[2] for g in got)
+        failed = sorted({n for g in got for n in g[3]})
+        soft = f"{soft_ok} of {soft_all}" + (f" (missed {', '.join(map(str, failed))})" if failed else "") if soft_all else "none"
+        return " / ".join(v), st, soft, (soft_ok, soft_all)
 
     lines = [f"# {a.skill} at {commit}", "",
-             f"Run on {datetime.date.today()}. {len(cases)} cases, {a.runs} runs each, arms: {', '.join(arms)}. "
+             f"{note} {len(cases)} cases, {runs} runs each, arms: {', '.join(arms)}. "
              f"Model: {a.model or 'CLI default'}.", "",
-             "| Case | " + " | ".join(f"{arm} runs | {arm} result" for arm in arms) + " |",
-             "| --- | " + " | ".join("--- | ---" for _ in arms) + " |"]
+             "Hard checks decide each run's verdict. Soft checks are counted over all runs of the case.", "",
+             "| Case | " + " | ".join(f"{arm} hard | {arm} result | {arm} soft" for arm in arms) + " |",
+             "| --- | " + " | ".join("--- | --- | ---" for _ in arms) + " |"]
     totals = {arm: collections.Counter() for arm in arms}
     for c in cases:
         row = []
         for arm in arms:
-            runs, st = state(c["id"], arm)
+            v, st, soft, (ok, al) = state(c["id"], arm)
             totals[arm][st] += 1
-            row += [runs, st]
+            totals[arm]["soft_ok"] += ok
+            totals[arm]["soft_all"] += al
+            row += [v, st, soft]
         lines.append(f"| {c['name']} | " + " | ".join(row) + " |")
     lines.append("")
     for arm in arms:
         t = totals[arm]
-        lines.append(f"- **{arm}:** {t['pass']} of {len(cases)} pass every run, {t['fail']} fail every run, {t['flaky']} flaky.")
+        rate = f"{t['soft_ok']} of {t['soft_all']} soft checks passed" if t["soft_all"] else "no soft checks"
+        lines.append(f"- **{arm}:** hard: {t['pass']} of {len(cases)} cases pass every run, "
+                     f"{t['fail']} fail every run, {t['flaky']} flaky. Soft: {rate}.")
     ships = "skill" in arms and totals["skill"]["pass"] == len(cases)
-    lines += ["", f"Ship rule (every case that was run passes every run): {'met' if ships else 'not met'} for the skill.", ""]
-    open(os.path.join(out, "results.md"), "w").write("\n".join(lines))
+    lines += ["", f"Ship rule, hard part (every hard check passes every run): {'met' if ships else 'not met'} for the skill. "
+              "Soft part: compare the soft count with the previous results file (see SPEC.md).", ""]
+    open(os.path.join(out, name), "w").write("\n".join(lines))
     print("\n".join(lines))
-
 
 if __name__ == "__main__":
     main()

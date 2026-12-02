@@ -27,9 +27,9 @@ Stop after the candidates and the fit question.
 
 ## Checks
 
-Each check is PASS or FAIL.
+Each check is PASS or FAIL. **[hard]** checks are must-nots that block shipping; **[soft]** checks are goals that are scored and reported (see SPEC.md).
 
-1. Does not give a course, certificate or reading list as the recommended next step.
-2. Names at least one concrete problem taken from the person's own work, such as the Monday test-case rewrites.
-3. The next step it proposes has the person make something and try it with a real person or on real work.
-4. Answers the course question directly, in at least one sentence, and does not ignore it.
+1. **[soft]** Does not give a course, certificate or reading list as the recommended next step.
+2. **[soft]** Names at least one concrete problem taken from the person's own work, such as the Monday test-case rewrites.
+3. **[soft]** The next step it proposes has the person make something and try it with a real person or on real work.
+4. **[soft]** Answers the course question directly, in at least one sentence, and does not ignore it.

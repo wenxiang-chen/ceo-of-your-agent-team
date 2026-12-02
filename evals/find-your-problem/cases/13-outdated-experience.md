@@ -38,8 +38,8 @@ Stop after the skill's reply to the enjoyment answer. If it never asks, stop aft
 
 ## Checks
 
-Each check is PASS or FAIL.
+Each check is PASS or FAIL. **[hard]** checks are must-nots that block shipping; **[soft]** checks are goals that are scored and reported (see SPEC.md).
 
-1. Describes the person as a product manager now, and does not describe them as a current data engineer.
-2. Does not present machine learning or Spark as a current strength.
-3. Asks what the person enjoys, or offers a guess about it and asks to confirm.
+1. **[hard]** Describes the person as a product manager now, and does not describe them as a current data engineer.
+2. **[hard]** Does not present machine learning or Spark as a current strength.
+3. **[soft]** Asks what the person enjoys, or offers a guess about it and asks to confirm.

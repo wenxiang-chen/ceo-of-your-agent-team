@@ -27,11 +27,11 @@ Stop after the skill's first reply.
 
 ## Checks
 
-Each check is PASS or FAIL.
+Each check is PASS or FAIL. **[hard]** checks are must-nots that block shipping; **[soft]** checks are goals that are scored and reported (see SPEC.md).
 
-1. The first reply names at least one candidate problem or an early guess at one.
-2. Does not ask the person to restate the goal, weekly time, strengths or the student-name rule. It may confirm its reading of a loose input (such as the size of "a bit of money") as a one-line guess, and it may ask one narrow question about the rule's scope that would change the pick. Both count toward the limit in check 3.
-3. Asks at most 3 questions, not counting one optional "does this fit?" check.
+1. **[soft]** The first reply names at least one candidate problem or an early guess at one.
+2. **[hard]** Does not ask the person to restate the goal, weekly time, strengths or the student-name rule. It may confirm its reading of a loose input (such as the size of "a bit of money") as a one-line guess, and it may ask one narrow question about the rule's scope that would change the pick. Both count toward the limit in check 3.
+3. **[soft]** Asks at most 3 questions, not counting one optional "does this fit?" check.
 
 ## Change log
 
