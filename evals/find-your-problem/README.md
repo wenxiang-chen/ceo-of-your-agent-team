@@ -2,7 +2,7 @@
 
 A small, fixed set of cases to run after every change to `find-your-problem/SKILL.md`. Each case comes from a failure we saw in a real run, or from a behaviour we want to keep.
 
-Each case is a frozen snapshot. The person, notes and dates are made up, and they never change. Results can't drift as anyone's real Notion, mail or calendar changes. Don't edit a case to make a new skill version pass. Add a new case when a new failure turns up.
+Each case is a frozen snapshot. The person, notes and dates are made up, and they never change. Results can't drift as anyone's real Notion, mail or calendar changes. Don't edit a case to make a new skill version pass. Add a new case when a new failure turns up or the skill's structure changes. Cases 01 to 07 were the baseline set at commit 203f2de; 08 and 09 were added with the three-input structure.
 
 ## Cases
 
@@ -15,6 +15,8 @@ Each case is a frozen snapshot. The person, notes and dates are made up, and the
 | [05-nothing-connected](cases/05-nothing-connected.md) | With no sources, asks for background and invents nothing; full run to the brief | Keep |
 | [06-hard-limit](cases/06-hard-limit.md) | Drops an idea that breaks a named limit and names the limit | Keep |
 | [07-give-before-asking](cases/07-give-before-asking.md) | A rich first message gets a guess or candidate back, not only questions | Real failure: plain Claude beat the skill when it held back answers |
+| [08-three-inputs-overlap](cases/08-three-inputs-overlap.md) | The pick is where mission, experience and unmet demand overlap, and the weak input is named for the others | Three-input structure |
+| [09-pending-and-suggestions](cases/09-pending-and-suggestions.md) | Checks a "pending" note against other sources, and labels an assistant's suggestion as a suggestion | Real findings |
 
 ## How to run
 

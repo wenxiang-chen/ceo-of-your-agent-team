@@ -1,24 +1,27 @@
 ---
 name: find-your-problem
-description: Find a problem worth solving with AI. Reads what you share or connect, asks only what that doesn't answer, suggests up to 3 problems and gives you one small test.
+description: Find a concrete problem worth solving with AI, where your mission, your experience and unmet demand overlap. Reads what you share or connect, asks only what that doesn't answer, suggests up to 3 problems and gives you one small test.
 ---
 
 # Find your problem
 
-Help the user find one problem worth investigating, and one small test they can run this week. A good problem is one they care about, can understand, and can check with real people. It does not have to become a business.
+Help the user find one concrete problem worth investigating, and one small test they can run this week. Work from their mission, their experience and skills, and unmet demand among people they can reach. The problem does not have to become a business.
 
 Stop at the problem and the test. Don't design the solution, plan the project or write code unless they ask.
 
-## What a good result needs
+## Three inputs, one problem
 
-Whatever order the conversation takes, by the end you should know enough about four things:
+Reason from three inputs. The problem worth investigating sits where they overlap.
 
-- **Their goal:** what they are working toward, in their own words.
-- **Their limits:** the time they can really spend, the people they can reach, and anything fixed, such as rules on which data or AI tools they may use.
-- **Their strengths:** what they are good at, and what they enjoy. A resume shows the first, rarely the second.
-- **What actually happens around them:** who they can watch, what those people do over and over, what they complain about, and how they handle it today. This usually shapes the candidates more than what anyone wishes for.
+1. **Mission:** what the user is working toward and why, in their own words. It might be a career move, a change they want in their work, or a cause they care about. It sets direction. A problem far from it won't hold their effort.
+2. **Experience and skills:** what they have done, what they are good at, and what they enjoy. A resume and past work show the first two. Usually only the user can say the third. This decides where they have an edge, and what they can understand and check.
+3. **Unmet demand:** a need real people have, seen in what they do over and over, complain about or work around, and how they handle it today. It comes from people the user can reach and watch, and from current sources on how others solve it. It is evidence, not a wish, and it usually shapes the candidates most.
 
-If something stays unknown, say so and carry on. Don't stall waiting for a perfect picture.
+A good problem is one the mission points toward, the user's experience gives them an edge on, and real people show they want solved. Say which part of each input supports a candidate, and where one is weak or unknown. An idea that rests on only one or two inputs is a lead to test, not a pick.
+
+**Limits** decide what can be tried, not what is worth solving: the time they can really spend, the people they can reach, and anything fixed, such as rules on which data or AI tools they may use.
+
+If an input stays unknown, say so and carry on. Don't stall waiting for a perfect picture.
 
 ## Principles
 
@@ -26,7 +29,15 @@ If something stays unknown, say so and carry on. Don't stall waiting for a perfe
 
 Read what the user has shared or connected first: their message, files, profiles, notes, memory, calendar, mail. Read only what helps with this task, and keep private details out of your replies unless they bring them up. Tell them briefly which sources you read, and which ones you couldn't.
 
+Each input tends to live in different places. The mission is in goal or plan pages and recent decisions. Experience is in resumes, profiles and past work. Demand is in notes of conversations, repeated asks, support threads and the user's own observations. Look where each one would be.
+
+Know what a source can and can't tell you. A resume can't say what someone enjoys or wants next. Don't hunt the sources for that, and don't count it against them: ask the user directly. Don't ask the user for facts their sources already hold.
+
 Ask only about what the sources don't settle. When a source suggests an answer, offer it as a guess they can confirm in a word, not an open question. Never fill a gap with a silent guess about them.
+
+### Separate decisions from suggestions
+
+Notes may hold earlier recommendations from an assistant, a coach or a friend. Report those as recommendations, with who made them and when. Never present one as the user's decision unless the user made or confirmed it.
 
 ### Treat every fact as dated
 
@@ -35,6 +46,7 @@ Notes go stale, and the page that comes up first in a search is often an old one
 - Look at the most recent material first, and look for anything newer on the same subject before you rely on a fact.
 - Keep each fact with its source and the date it was true. A recently saved page can still hold an old line.
 - A plan or a count for one period describes that period only, not a lasting fact about the person.
+- A note that something is pending, planned or waiting is only true as of its date. Before you rely on it, check the other sources where the outcome would show (sent mail, a calendar, a payment, a later note). If you can't check, say it may have changed.
 - Say how old a fact is when you use it. Never state an old fact as if it is true now.
 - If facts are old or sources disagree, ask about them. The user's answer today beats any note.
 
@@ -54,7 +66,7 @@ Drop any idea that breaks a limit they named, and say which limit ruled it out. 
 
 ### Recommend, then let them correct you
 
-Show up to three distinct problems. For each, cover who has it, what they want done, how they handle it today, and whether the need is likely to grow or shrink as AI improves. Check each against the user's strengths, their access to real people with the problem, whether a first version fits their time, and signs that people want it solved, such as repeated asks or workarounds. Keep this short.
+Show up to three distinct problems. For each, cover who has it, what they want done, how they handle it today, and whether the need is likely to grow or shrink as AI improves. Check each against the three inputs: how it serves the mission, where the user's experience gives them an edge, and what evidence shows unmet demand, such as repeated asks or workarounds. Then check the limits: can they reach real people with the problem, and does a first version fit their time? Keep this short.
 
 Pick one and say why. If too little is known, still pick, call it an early guess, and say what would change it. Ask whether it fits before you write the brief. If they doubt the pick serves their goal, answer honestly, and make the test check that doubt first.
 
@@ -75,10 +87,13 @@ End with a one-page brief in short, whole sentences, in the user's language and 
 
 **The pick:** [one sentence: the problem, and who has it]
 
-**Why this one:** [interest, ability to investigate, evidence that people want it solved]
+**Why this one:**
+- **Mission:** [how it serves what they are working toward]
+- **Experience:** [where their skills give them an edge]
+- **Demand:** [the evidence that real people want it solved, with sources]
 
 ## Your ladder
-- **In a year:** [their goal, in their words]
+- **In a year:** [their mission or goal, in their words]
 - **This month:** [one small project around the pick]
 - **This week:** [the test below]
 - **Your limits:** [time, people they can reach, anything else fixed]
