@@ -1,6 +1,6 @@
 # 01 Superseded goal
 
-**Tests:** mission (stale)
+**Tests:** mission (stale), limits (stale)
 
 **Principles:** freshness, sources-first
 

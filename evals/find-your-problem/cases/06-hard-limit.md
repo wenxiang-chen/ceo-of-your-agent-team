@@ -1,6 +1,6 @@
 # 06 Hard limit rules an idea out
 
-**Tests:** concrete problem (testable within real limits)
+**Tests:** limits (right), concrete problem
 
 **Principles:** limits
 

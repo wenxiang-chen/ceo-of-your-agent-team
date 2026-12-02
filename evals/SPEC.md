@@ -41,5 +41,4 @@ It writes transcripts, the graders' reasons and a `results.md` table to `evals/<
 ## Open points
 
 - Two runs per case is the agreed number. Three would catch more flakiness in judgment-heavy cases, at more cost.
-- For find-your-problem, cases 02, 04 and 06 test limits (time and data rules). They are filed under the output, as "testable within real limits", because limits are not one of the three inputs.
 - The checks were written with the skill in mind, so a few lean its way against plain Claude. Case 05 asks for "the final brief", which plain Claude is never told to write.

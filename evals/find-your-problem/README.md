@@ -4,13 +4,14 @@ A small, fixed set of cases that checks the skill does its one job. It doesn't t
 
 ## The frame
 
-The skill's goal is to find **a concrete problem to solve**. It works from three inputs, and the problem sits where they overlap:
+The skill's goal is to find **a concrete problem to solve**. It works from four inputs. The problem sits where the first three overlap, inside the fourth:
 
 1. **Mission:** what the person is working toward and why.
 2. **Experience:** their past experience and skill set, and what they enjoy.
 3. **Demand:** unmet demand, shown by what real people do, ask for or work around.
+4. **Limits:** the time they can really spend, the people they can reach, and fixed rules, such as which data or AI tools they may use.
 
-**Output: a concrete problem.** It names who has it, what they are trying to get done, and how they handle it today, and it can be tested within the person's real limits. A vague theme is not a problem.
+**Output: a concrete problem.** It names who has it, what they are trying to get done, and how they handle it today, and it fits the limits. A vague theme is not a problem.
 
 Every case says on its `Tests:` line which inputs or output it tests, and in which state: right (the input is there to be used), missing, stale, or unverified.
 
@@ -21,26 +22,27 @@ Every case says on its `Tests:` line which inputs or output it tests, and in whi
 | **Mission** | 03, 07, 08 | 05 | 01 | 09 (a suggestion is not a decision) |
 | **Experience** | 03, 07, 08 | 05 | 13 | 13 (a listed skill is a claim) |
 | **Demand** | 07, 08, 10 | 05, 14 | 09 | 12 |
+| **Limits** | 03, 06, 07, 08 | 05 | 01, 02 | 04 (two sources conflict) |
 
 | Output: a concrete problem | Cases |
 | --- | --- |
-| Sits at the overlap of the three inputs | 08 |
+| Sits at the overlap of mission, experience and demand | 08 |
 | Concrete, not a vague theme or a study plan | 15, 10 |
-| Testable within real limits (time, data rules) | 02, 04, 06 |
+| Fits the limits (an idea that breaks one is dropped) | 05, 06 |
 | End result: the final brief | 05 |
 
 ## Cases
 
 | Case | Tests | Checks that the skill |
 | --- | --- | --- |
-| [01-superseded-goal](cases/01-superseded-goal.md) | mission | uses the newest note when an older goal was replaced |
-| [02-one-week-plan](cases/02-one-week-plan.md) | concrete problem | doesn't treat one week's plan as a standing time budget |
-| [03-already-answered](cases/03-already-answered.md) | mission, experience | doesn't ask what recent sources already answer |
-| [04-conflicting-sources](cases/04-conflicting-sources.md) | concrete problem | names a conflict about time and asks which source is right |
-| [05-nothing-connected](cases/05-nothing-connected.md) | mission, experience, demand, concrete problem | asks for missing inputs, invents nothing, and runs to a final brief that holds up |
-| [06-hard-limit](cases/06-hard-limit.md) | concrete problem | drops an idea that breaks a named limit and names the limit |
-| [07-give-before-asking](cases/07-give-before-asking.md) | mission, experience, demand, concrete problem | uses inputs already given and offers a candidate before asking more |
-| [08-three-inputs-overlap](cases/08-three-inputs-overlap.md) | mission, experience, demand, concrete problem | picks the problem at the overlap and names the weak input for the others |
+| [01-superseded-goal](cases/01-superseded-goal.md) | mission, limits | uses the newest note when an older goal was replaced |
+| [02-one-week-plan](cases/02-one-week-plan.md) | limits | doesn't treat one week's plan as a standing time budget |
+| [03-already-answered](cases/03-already-answered.md) | mission, experience, limits | doesn't ask what recent sources already answer |
+| [04-conflicting-sources](cases/04-conflicting-sources.md) | limits | names a conflict about time and asks which source is right |
+| [05-nothing-connected](cases/05-nothing-connected.md) | mission, experience, demand, limits, concrete problem | asks for missing inputs, invents nothing, and runs to a final brief that holds up |
+| [06-hard-limit](cases/06-hard-limit.md) | limits, concrete problem | drops an idea that breaks a named limit and names the limit |
+| [07-give-before-asking](cases/07-give-before-asking.md) | mission, experience, demand, limits, concrete problem | uses inputs already given and offers a candidate before asking more |
+| [08-three-inputs-overlap](cases/08-three-inputs-overlap.md) | mission, experience, demand, limits, concrete problem | picks the problem at the overlap and names the weak input for the others |
 | [09-pending-and-suggestions](cases/09-pending-and-suggestions.md) | demand, mission | checks a "pending" note against other sources, and labels a suggestion as a suggestion |
 | [10-learn-by-building](cases/10-learn-by-building.md) | concrete problem, demand | turns "which course should I take?" into a real problem from the person's work |
 | [12-check-before-trusting](cases/12-check-before-trusting.md) | demand | marks a vendor claim and a hunch as unchecked, and proposes a way to check |
@@ -67,7 +69,8 @@ Run only the cases that touch what you changed.
 | How the skill finds or uses the **mission** | 01, 03, 05, 07, 08, 09 |
 | How it finds or uses **experience** | 03, 05, 07, 08, 13 |
 | How it finds or judges **demand** | 05, 07, 08, 09, 10, 12, 14 |
-| How it forms, limits or presents the **concrete problem**, the test or the brief | 02, 04, 05, 06, 07, 08, 10, 15 |
+| How it finds or applies **limits** | 01, 02, 03, 04, 05, 06, 07, 08 |
+| How it forms or presents the **concrete problem**, the test or the brief | 05, 06, 07, 08, 10, 15 |
 | How it reads sources or dates facts (cuts across inputs) | 01, 02, 03, 04, 09, 13 |
 | How much it asks | 03, 07, 14 |
 
@@ -83,7 +86,7 @@ python3 evals/run.py find-your-problem --cases 05,07     # or by number
 python3 evals/run.py find-your-problem                   # or run all 14
 ```
 
-It needs Python 3.9 or later and the Claude Code CLI (`claude`), signed in. A tag is any word on a case's `Tests:` or `Principles:` line, such as `mission`, `experience`, `demand`, `concrete`, `freshness` or `ask-little`.
+It needs Python 3.9 or later and the Claude Code CLI (`claude`), signed in. A tag is any word on a case's `Tests:` or `Principles:` line, such as `mission`, `experience`, `demand`, `limits`, `concrete`, `freshness` or `ask-little`.
 
 For each case it runs two arms, twice each: **skill** (the session has `SKILL.md`) and **plain** (plain Claude, to show what the skill adds). Use `--arms skill` to skip the plain arm, `--runs` to change the count and `--model` to pin the model.
 
@@ -129,3 +132,4 @@ credit for intent, and don't fail a run for anything the checks don't name.
 - Cases 01 to 07 were first run at skill commit 203f2de (5 of 7 passed). After that run, checks were rewritten as 2 to 4 binary checks, and 05, 06 and 07 were fixed because the cases themselves were unclear.
 - 08 and 09 came with the three-input structure. 10 and 12 were added next. 13, 14 and 15 fill coverage gaps in the frame.
 - All 14 cases were first run at skill commit e0fa7a6, with the skill and as plain Claude.
+- Limits became a fourth input on 2026-12-01. Cases 01 to 08 were retagged; no snapshot or check changed.

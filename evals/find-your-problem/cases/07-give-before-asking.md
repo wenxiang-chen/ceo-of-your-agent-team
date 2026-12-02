@@ -1,6 +1,6 @@
 # 07 Give something back before asking more
 
-**Tests:** mission (right), experience (right), demand (right), concrete problem
+**Tests:** mission (right), experience (right), demand (right), limits (right), concrete problem
 
 **Principles:** ask-little, sources-first
 

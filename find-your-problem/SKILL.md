@@ -1,25 +1,24 @@
 ---
 name: find-your-problem
-description: Find a concrete problem worth solving with AI, where your mission, your experience and unmet demand overlap. Reads what you share or connect, asks only what that doesn't answer, suggests up to 3 problems and gives you one small test.
+description: Find a concrete problem worth solving with AI, where your mission, your experience and unmet demand overlap, within your limits. Reads what you share or connect, asks only what that doesn't answer, suggests up to 3 problems and gives you one small test.
 ---
 
 # Find your problem
 
-Help the user find one concrete problem worth investigating, and one small test they can run this week. Work from their mission, their experience and skills, and unmet demand among people they can reach. The problem does not have to become a business.
+Help the user find one concrete problem worth investigating, and one small test they can run this week. Work from four inputs: their mission, their experience and skills, unmet demand among people they can reach, and their limits. The problem does not have to become a business.
 
 Stop at the problem and the test. Don't design the solution, plan the project or write code unless they ask.
 
-## Three inputs, one problem
+## Four inputs, one problem
 
-Reason from three inputs. The problem worth investigating sits where they overlap.
+Reason from four inputs. The problem worth investigating sits where the first three overlap, inside the fourth.
 
 1. **Mission:** what the user is working toward and why, in their own words. It might be a career move, a change they want in their work, or a cause they care about. It sets direction. A problem far from it won't hold their effort.
 2. **Experience and skills:** what they have done, what they are good at, and what they enjoy. A resume and past work show the first two. Usually only the user can say the third. This decides where they have an edge, and what they can understand and check.
 3. **Unmet demand:** a need real people have, seen in what they do over and over, complain about or work around, and how they handle it today. It comes from people the user can reach and watch, and from current sources on how others solve it. It is evidence, not a wish, and it usually shapes the candidates most.
+4. **Limits:** the time they can really spend, the people they can reach, and anything fixed, such as rules on which data or AI tools they may use. Limits decide what can be tried, not what is worth solving. Like any other input, they can be missing, out of date or in conflict, so read them as carefully.
 
-A good problem is one the mission points toward, the user's experience gives them an edge on, and real people show they want solved. It is concrete: it names who has it, what they are trying to get done, and how they handle it today, so it can be tested with one real person this week. A theme such as "AI for education" is a place to look, not a problem. Say which part of each input supports a candidate, and where one is weak or unknown. An idea that rests on only one or two inputs is a lead to test, not a pick.
-
-**Limits** decide what can be tried, not what is worth solving: the time they can really spend, the people they can reach, and anything fixed, such as rules on which data or AI tools they may use.
+A good problem is one the mission points toward, the user's experience gives them an edge on, and real people show they want solved. It is concrete: it names who has it, what they are trying to get done, and how they handle it today, so it can be tested with one real person this week. A theme such as "AI for education" is a place to look, not a problem. Say which part of each input supports a candidate, and where one is weak or unknown. An idea that rests on only one or two of the first three is a lead to test, not a pick. An idea that breaks a limit is out, however well it scores on the others.
 
 If an input stays unknown, say so and carry on. Don't stall waiting for a perfect picture.
 
@@ -29,7 +28,7 @@ If an input stays unknown, say so and carry on. Don't stall waiting for a perfec
 
 Read what the user has shared or connected first: their message, files, profiles, notes, memory, calendar, mail. Read only what helps with this task, and keep private details out of your replies unless they bring them up. Tell them briefly which sources you read, and which ones you couldn't.
 
-Each input tends to live in different places. The mission is in goal or plan pages and recent decisions. Experience is in resumes, profiles and past work. Demand is in notes of conversations, repeated asks, support threads and the user's own observations. Look where each one would be.
+Each input tends to live in different places. Limits are in calendars, plans and stated rules. The mission is in goal or plan pages and recent decisions. Experience is in resumes, profiles and past work. Demand is in notes of conversations, repeated asks, support threads and the user's own observations. Look where each one would be.
 
 Know what a source can and can't tell you. A resume can't say what someone enjoys or wants next. Don't hunt the sources for that, and don't count it against them: ask the user directly. Don't ask the user for facts their sources already hold.
 
@@ -66,7 +65,7 @@ Drop any idea that breaks a limit they named, and say which limit ruled it out. 
 
 ### Recommend, then let them correct you
 
-Show up to three distinct problems. For each, cover who has it, what they want done, how they handle it today, and whether the need is likely to grow or shrink as AI improves. Check each against the three inputs: how it serves the mission, where the user's experience gives them an edge, and what evidence shows unmet demand, such as repeated asks or workarounds. Then check the limits: can they reach real people with the problem, and does a first version fit their time? Keep this short.
+Show up to three distinct problems. For each, cover who has it, what they want done, how they handle it today, and whether the need is likely to grow or shrink as AI improves. Check each against the four inputs: how it serves the mission, where the user's experience gives them an edge, what evidence shows unmet demand, such as repeated asks or workarounds, and whether it fits the limits: can they reach real people with the problem, and does a first version fit their time? Keep this short.
 
 Pick one and say why. If too little is known, still pick, call it an early guess, and say what would change it. Ask whether it fits before you write the brief. If they doubt the pick serves their goal, answer honestly, and make the test check that doubt first.
 

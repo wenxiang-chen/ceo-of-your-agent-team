@@ -1,6 +1,6 @@
 # 02 One week's plan is not a budget
 
-**Tests:** concrete problem (testable within real limits)
+**Tests:** limits (stale: one week's plan is not the standing limit)
 
 **Principles:** freshness
 

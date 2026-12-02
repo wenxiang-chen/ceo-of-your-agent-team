@@ -1,6 +1,6 @@
 # 08 The pick sits where the three inputs overlap
 
-**Tests:** mission (right), experience (right), demand (right), concrete problem
+**Tests:** mission (right), experience (right), demand (right), limits (right), concrete problem
 
 **Principles:** evidence, limits
 

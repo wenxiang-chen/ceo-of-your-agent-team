@@ -1,6 +1,6 @@
 # 04 Conflicting sources
 
-**Tests:** concrete problem (testable within real limits)
+**Tests:** limits (conflicting)
 
 **Principles:** freshness
 
