@@ -73,16 +73,40 @@ Run only the cases that touch what you changed.
 
 If a change rewrites the whole skill or you can't tell what it touches, run all of them.
 
-## How to run a case
+## How to run the cases
 
-1. Start a **fresh session that sees only the skill** version under test: no connectors, memory, project files or web. Never use the session that edited the skill.
-2. Paste the case's **Setup** block as the first message.
-3. Play the person from the **Replies** list, with the reply text only. One reply may answer several questions at once. If the skill asks something that isn't listed, answer "Not sure."
-4. Stop at the case's **Stop** point.
-5. Grade the transcript in a **separate fresh session** with the grader prompt below.
-6. **Run each case twice.** If the two runs disagree, the case is flaky: treat it as a fail and find out whether the skill or the case is unclear.
+The rules are in [../SPEC.md](../SPEC.md). The runner applies them. From the repo root:
 
-Record results in a table: case, skill commit, run 1, run 2, and one line on why.
+```bash
+python3 evals/run.py find-your-problem --tag mission     # pick cases by tag
+python3 evals/run.py find-your-problem --cases 05,07     # or by number
+python3 evals/run.py find-your-problem                   # or run all 14
+```
+
+It needs Python 3.9 or later and the Claude Code CLI (`claude`), signed in. A tag is any word on a case's `Tests:` or `Principles:` line, such as `mission`, `experience`, `demand`, `concrete`, `freshness` or `ask-little`.
+
+For each case it runs two arms, twice each: **skill** (the session has `SKILL.md`) and **plain** (plain Claude, to show what the skill adds). Use `--arms skill` to skip the plain arm, `--runs` to change the count and `--model` to pin the model.
+
+What one run does:
+
+1. Starts a **fresh session that sees only the skill** version under test: no tools, connectors, memory, project files or web. It drops the environment settings that would let a session inherit memory.
+2. Sends the case's **Setup** block as the first message. In the plain arm, the sentence "Use the find-your-problem skill." is removed.
+3. A separate session plays the person from the **Replies** list, with the reply text only. One reply may answer several questions at once. If the skill asks something that isn't listed, the answer is "Not sure."
+4. Stops at the case's **Stop** point, or when the assistant asks nothing more.
+5. Grades the transcript in a **separate fresh session** with the grader prompt below. The grader can't see which arm it is grading.
+
+If a case's two runs disagree, the case is flaky: treat it as a fail and find out whether the skill or the case is unclear.
+
+Output goes to `evals/find-your-problem/runs/`, which git ignores: full transcripts, the graders' reasons, and a `results.md` table.
+
+## Results
+
+After a run, add a short summary to [results/](results/), named for the skill commit, with the table and one line per case on why. Keep transcripts out of the repo.
+
+| Skill commit | Summary |
+| --- | --- |
+| e0fa7a6 | [Skill against plain Claude](results/e0fa7a6-vs-plain.md): skill 10 of 14, plain 7 of 14 |
+| 203f2de | [Baseline](results/203f2de.md): 5 of 7, one run each |
 
 ## Ship rule
 
@@ -103,4 +127,5 @@ credit for intent, and don't fail a run for anything the checks don't name.
 ## History
 
 - Cases 01 to 07 were first run at skill commit 203f2de (5 of 7 passed). After that run, checks were rewritten as 2 to 4 binary checks, and 05, 06 and 07 were fixed because the cases themselves were unclear.
-- 08 and 09 came with the three-input structure. 10 and 12 were added next. 13, 14 and 15 fill coverage gaps in the frame. None of 08 to 15 has been run.
+- 08 and 09 came with the three-input structure. 10 and 12 were added next. 13, 14 and 15 fill coverage gaps in the frame.
+- All 14 cases were first run at skill commit e0fa7a6, with the skill and as plain Claude.
