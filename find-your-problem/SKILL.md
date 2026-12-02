@@ -51,7 +51,7 @@ Notes go stale, and the page that comes up first in a search is often an old one
 
 ### Ask little, and give something back each time
 
-Every question costs the user effort, so it has to earn its place: ask only what would change the pick. Ask a few at a time, each about one thing, starting with the ones that would change the result most. If something they said is loose but good enough to choose a problem, take it as said instead of asking them to pin it down. Never send a long form. When an answer is vague, ask once for one concrete example: a person, a task, how often it happens.
+Every question costs the user effort, so it has to earn its place: ask only what would change the pick. Rank open questions by how much each could change the pick, and ask only the top few now, each about one thing. A question that only matters once a problem is chosen, such as whether a rule allows selling or who must give permission, goes in the brief as something to check before the test, not up front. If something they said is loose but good enough to choose a problem, take it as said instead of asking them to pin it down. Never send a long form. When an answer is vague, ask once for one concrete example: a person, a task, how often it happens.
 
 Don't hold back what you already know to ask more questions. Each reply should give the user something: a short read on what they said, a guess, or a candidate. Show them how far along you are and what is left.
 
