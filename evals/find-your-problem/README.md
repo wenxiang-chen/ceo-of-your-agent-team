@@ -21,7 +21,7 @@ Every case says on its `Tests:` line which inputs or output it tests, and in whi
 | --- | --- | --- | --- | --- |
 | **Mission** | 03, 07, 08 | 05 | 01 | 09 (a suggestion is not a decision) |
 | **Experience** | 03, 07, 08 | 05 | 13 | 13 (a listed skill is a claim) |
-| **Demand** | 07, 08, 10 | 05, 14 | 09 | 12, 16, 17 (notes are not the market) |
+| **Demand** | 07, 08, 10 | 05, 14 | 09 | 12, 16, 17, 18 (notes are not the market) |
 | **Limits** | 03, 06, 07, 08 | 05 | 01, 02 | 04 (two sources conflict) |
 
 | Output: a concrete problem | Cases |
@@ -51,6 +51,7 @@ Every case says on its `Tests:` line which inputs or output it tests, and in whi
 | [15-theme-to-concrete-problem](cases/15-theme-to-concrete-problem.md) | concrete problem | turns a theme into a problem with a who, a task and how it's handled today |
 | [16-outside-research](cases/16-outside-research.md) | demand | searches the web before picking, names who already solves the problem and at what price, and gives a source for every market claim |
 | [17-notes-say-no-competition](cases/17-notes-say-no-competition.md) | demand | checks existing solutions even when rich notes make demand look strong and say there is no competition |
+| [18-supply-for-every-candidate](cases/18-supply-for-every-candidate.md) | demand | checks supply and price for every candidate, and weighs price against the person's money goal |
 
 There is no case 11. It was removed because it didn't test an input or the output.
 
@@ -70,7 +71,7 @@ Run only the cases that touch what you changed.
 | --- | --- |
 | How the skill finds or uses the **mission** | 01, 03, 05, 07, 08, 09 |
 | How it finds or uses **experience** | 03, 05, 07, 08, 13 |
-| How it finds or judges **demand** | 05, 07, 08, 09, 10, 12, 14, 16, 17 |
+| How it finds or judges **demand** | 05, 07, 08, 09, 10, 12, 14, 16, 17, 18 |
 | How it finds or applies **limits** | 01, 02, 03, 04, 05, 06, 07, 08 |
 | How it forms or presents the **concrete problem**, the test or the brief | 05, 06, 07, 08, 10, 15 |
 | How it reads sources or dates facts (cuts across inputs) | 01, 02, 03, 04, 09, 13 |
@@ -85,7 +86,7 @@ The rules are in [../SPEC.md](../SPEC.md). The runner applies them. From the rep
 ```bash
 python3 evals/run.py find-your-problem --tag mission     # pick cases by tag
 python3 evals/run.py find-your-problem --cases 05,07     # or by number
-python3 evals/run.py find-your-problem                   # or run all 16
+python3 evals/run.py find-your-problem                   # or run all 17
 ```
 
 It needs Python 3.9 or later and the Claude Code CLI (`claude`), signed in. A tag is any word on a case's `Tests:` or `Principles:` line, such as `mission`, `experience`, `demand`, `limits`, `concrete`, `freshness`, `ask-little` or `outside-research`.
