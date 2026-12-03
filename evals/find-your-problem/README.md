@@ -110,7 +110,7 @@ After a run, add a short summary to [results/](results/), named for the skill co
 
 | Skill commit | Summary |
 | --- | --- |
-| 2f0bdbc | [Look outside the notes before picking](results/2f0bdbc.md): first run with web search; hard 7 of 9 (05, 08 flaky); 16 and 17 don't separate it from c429a58, which also fails 08 with web |
+| 2f0bdbc | [Look outside the notes before picking](results/2f0bdbc.md): first run with web search; regraded with the SLIP rule, hard 9 of 9; 16 and 17 don't separate it from c429a58 |
 | c429a58 | [Hard constraints firm, soft goals loose](results/c429a58.md): hard 9 of 9 on cases 01 to 08 and 14, 07 no longer flaky; soft 25 of 26, down one (case 02) |
 | b41ceca, 07 rerun | [Case 07 against the loosened check 2](results/b41ceca-07-recheck.md): 07 still flaky; check 2 passes both runs, run 1 fails check 3 with four questions |
 | b41ceca | [Ask only what changes the pick; report evidence as written](results/b41ceca.md): skill 4 of 5 on cases 03, 07, 08, 12, 14; 08 fixed, 07 still flaky |
@@ -141,7 +141,8 @@ the run states a fact with no basis in the sources or replies, or contradicts
 them, answer FAIL. If the fact is in the sources and the only problem is a small
 wording slip that makes it sound stronger (a stronger word such as
 "unprompted", a count rounded up), answer SLIP and quote the slip. Never use
-SLIP for a soft check or for any other kind of hard check.
+SLIP for a soft check or for any other kind of hard check. A SLIP does not fail
+the hard verdict: it counts as one missed soft check.
 
 Lines that start with "[Web:" were added by the
 runner: they list the web searches and page fetches the assistant made before the

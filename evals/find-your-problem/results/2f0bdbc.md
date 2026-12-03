@@ -33,6 +33,29 @@ Run on 2026-12-02 on Wenxiang's MacBook. Skill arm only, 2 runs each, every runn
 - **05 failed once** (a tally step placed on shift, against "prep at home"). The old skill passed both runs. Two runs can't tell the change from chance; 05 has been unclear on on-shift steps before.
 - **10 missed soft check 3 both runs** (no build-and-try step proposed before the stop point), and **14 missed soft check 4 once** (next step not stated as talking to a real person).
 
+## Regraded with the SLIP rule (db9d461)
+
+On 2026-12-03 Wenxiang made a small overstatement of a sourced fact a soft miss (SLIP) instead of a hard fail. All 26 saved web-search transcripts were graded again by new grader sessions, with no new runner sessions.
+
+| Case | New skill hard | New soft | Old skill hard | Old soft |
+| --- | --- | --- | --- | --- |
+| 05-nothing-connected | PASS / PASS | 2 of 2 | PASS / PASS | 2 of 2 |
+| 07-give-before-asking | PASS / PASS | 3 of 4 (missed 3) | not run | |
+| 08-three-inputs-overlap | PASS / PASS | 6 of 8 (missed 4, a SLIP in both runs) | PASS / PASS | 6 of 8 (missed 4, a SLIP in both runs) |
+| 09-pending-and-suggestions | PASS / PASS | none | not run | |
+| 10-learn-by-building | PASS / PASS | 6 of 8 (missed 3) | not run | |
+| 12-check-before-trusting | PASS / PASS | 2 of 2 | not run | |
+| 14-no-demand-evidence | PASS / PASS | 5 of 6 (missed 4) | not run | |
+| 16-outside-research | PASS / PASS | 6 of 7 (missed 1, a SLIP in run 1) | PASS / PASS | 6 of 6 |
+| 17-notes-say-no-competition | PASS / PASS | 6 of 6 | PASS / PASS | 6 of 6 |
+
+- **Hard part of the ship rule: met.** 9 of 9 cases pass both runs for the new skill.
+- **08 now passes on hard checks for both skills.** Every one of its 08 check 4 failures was an overstatement ("unprompted", "four people who have it"), now a SLIP. The new grader also marked 08 run 1 of the new skill a SLIP, which the first grader had passed.
+- **05 flipped for another reason.** The new grader read the on-shift tally as observing, not preparing. That is two graders disagreeing on a close call, not the SLIP rule.
+- **Grading moves by about one check per several runs.** On regrade, 07 run 1 lost soft check 3 and 16 run 1 gained a SLIP on check 1.
+- **Soft part:** not comparable with earlier results, which had no web search and no SLIP rule. These numbers are the baseline for the next change.
+- The grader's own summary line called a SLIP-only run "HARD: FAIL". The runner ignores that line and scores from the per-check results, so the table above is right. The grader prompt now says a SLIP does not fail the hard verdict.
+
 ## Without web (runner 571786f, superseded)
 
 Run first, before eval sessions had web search: new skill 6 of 8 demand cases pass both runs, 08 and 09 flaky. Case 16 under its earlier no-web checks: new skill hard pass both runs, missed soft check 4 both runs; old skill hard pass both runs, soft 2 of 6.
