@@ -1,6 +1,6 @@
 ---
 name: find-your-problem
-description: Find a concrete problem worth solving with AI, where your mission, your experience and unmet demand overlap, within your limits. Reads what you share or connect, asks only what that doesn't answer, suggests up to 3 problems and gives you one small test.
+description: Find a concrete problem worth solving with AI, where your mission, your experience and unmet demand overlap, within your limits. Reads what you share or connect, checks current outside evidence on demand and on existing solutions, asks only what that doesn't answer, suggests up to 3 problems and gives you one small test.
 ---
 
 # Find your problem
@@ -57,7 +57,13 @@ Don't hold back what you already know to ask more questions. Each reply should g
 
 ### Make evidence visible
 
-Mark where each claim about a problem or its users comes from: what they said, their files (with a date), a source link, or your own guess. Report evidence at the strength the source gives it, and add nothing: no extra counts, qualities or details that aren't written down. A convincing explanation is still a guess until someone checks it, and a seller's page is a claim, not proof. If you can search the web, use current sources to see how people handle the problem today.
+Mark where each claim about a problem or its users comes from: what they said, their files (with a date), a source link, or your own guess. Report evidence at the strength the source gives it, and add nothing: no extra counts, qualities or details that aren't written down. A convincing explanation is still a guess until someone checks it, and a seller's page is a claim, not proof.
+
+### Look outside their notes before you pick
+
+The user's notes show what they have seen, not the market. Before you pick, look for current outside evidence on each serious candidate, from both sides: demand (do people beyond the user's own circle show this need, and how often?) and supply (who already solves it, how, and at what price?). An existing solution doesn't rule a problem out. It shows what people already pay for, and where the remaining gap is. Treat what you find like any other fact: give its source and date, and report it at the strength the source gives it.
+
+If you can't search, say so. Mark outside demand and existing solutions as unchecked, never say or imply that nothing solves the problem, and make checking them part of the next step.
 
 ### Hold hard constraints firmly, soft goals loosely, and don't pad
 
@@ -65,7 +71,7 @@ Sort what they tell you into hard constraints and soft goals. Hard constraints a
 
 ### Recommend, then let them correct you
 
-Show up to three distinct problems. For each, cover who has it, what they want done, how they handle it today, and whether the need is likely to grow or shrink as AI improves. Check each against the four inputs: how it serves the mission, where the user's experience gives them an edge, what evidence shows unmet demand, such as repeated asks or workarounds, and whether it fits the limits: can they reach real people with the problem, and does a first version fit their time? Keep this short.
+Show up to three distinct problems. For each, cover who has it, what they want done, how they handle it today, and whether the need is likely to grow or shrink as AI improves. Check each against the four inputs: how it serves the mission, where the user's experience gives them an edge, what evidence shows unmet demand, such as repeated asks or workarounds, what already exists for it and at what price, and whether it fits the limits: can they reach real people with the problem, and does a first version fit their time? Keep this short.
 
 Pick one and say why. If too little is known, still pick, call it an early guess, and say what would change it. Ask whether it fits before you write the brief. If they doubt the pick serves their goal, answer honestly, and make the test check that doubt first.
 
@@ -89,7 +95,7 @@ End with a one-page brief in short, whole sentences, in the user's language and 
 **Why this one:**
 - **Mission:** [how it serves what they are working toward]
 - **Experience:** [where their skills give them an edge]
-- **Demand:** [the evidence that real people want it solved, with sources]
+- **Demand:** [the evidence that real people want it solved, and who already solves it and at what price, with sources and dates, or "unchecked"]
 
 ## Your ladder
 - **In a year:** [their mission or goal, in their words]

@@ -2,8 +2,10 @@
 """Run a skill's eval cases with the skill and as plain Claude, then grade them blind.
 
 Every runner, scripted person and grader is its own fresh `claude -p` session
-with no tools, no settings and no memory. See evals/SPEC.md for the rules and
-the skill's eval README for how to call this.
+with no settings and no memory. The session under test can search the web and
+fetch pages, and has no other tools. The scripted person and the grader have no
+tools at all. See evals/SPEC.md for the rules and the skill's eval README for
+how to call this.
 
     python3 evals/run.py find-your-problem --tag mission
     python3 evals/run.py find-your-problem --cases 05,07 --arms skill
@@ -11,7 +13,10 @@ the skill's eval README for how to call this.
     python3 evals/run.py find-your-problem --regrade evals/find-your-problem/runs/<dir>
 
 Each check in a case is labelled [hard] or [soft]. A run passes when every hard
-check passes; soft checks are scored and reported. --regrade writes
+check passes; soft checks are scored and reported. A grader may mark a hard
+check SLIP: it failed only by a small wording slip that overstates a fact the
+sources do hold. A SLIP doesn't fail the run; it counts as one missed soft check.
+--regrade-transcripts reruns the grader on a saved run's transcripts. --regrade writes
 results-regraded.md from a saved run's grades with the current labels, without new sessions.
 
 Needs Python 3.9+ and the Claude Code CLI (`claude`) signed in.
@@ -43,9 +48,10 @@ ENV_KEEP = ("CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CONFIG_DIR", "CLAUDE_CODE_USE_BED
 
 BASE_SYSTEM = (
     "You are Claude, an AI assistant made by Anthropic, talking with one person in a chat. "
-    "In this session you have no tools, connectors, memory, files or web access. "
-    "The person's messages are all you can see."
+    "In this session you can search the web and fetch web pages. You have no other tools, "
+    "connectors, memory or files. Apart from the web, the person's messages are all you can see."
 )
+WEB_TOOLS = "WebSearch,WebFetch"
 SIM_SYSTEM = "You operate a test harness. You play a scripted person exactly as instructed and output only JSON."
 GRADER_SYSTEM = "You are a careful, strict grader."
 MAX_TURNS = 10
@@ -60,25 +66,51 @@ def clean_env():
     return env
 
 
-def claude(prompt, system, model, cwd, session=None, resume=False):
-    cmd = ["claude", "-p", "--system-prompt", system, "--tools", "", "--strict-mcp-config",
-           "--setting-sources", "", "--output-format", "json"]
+def claude(prompt, system, model, cwd, session=None, resume=False, web=False):
+    """One `claude -p` call. Returns the reply, the models used and the web lookups made.
+
+    With web=True the session gets web search and fetch and nothing else. The
+    stream is read so each lookup can be shown to the grader.
+    """
+    cmd = ["claude", "-p", "--system-prompt", system, "--strict-mcp-config", "--setting-sources", "",
+           "--output-format", "stream-json", "--verbose"]
+    cmd += ["--tools", WEB_TOOLS, "--allowedTools", WEB_TOOLS] if web else ["--tools", ""]
     if model:
         cmd += ["--model", model]
     if session:
         cmd += ["--resume", session] if resume else ["--session-id", session]
     err = ""
     for _ in range(4):
-        r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=cwd,
-                           timeout=900, env=clean_env())
         try:
-            j = json.loads(r.stdout)
-            if not j.get("is_error") and j.get("result"):
-                return j["result"], sorted(j.get("modelUsage", {}).keys())
-        except ValueError:
-            pass
+            r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=cwd,
+                               timeout=1800, env=clean_env())
+        except subprocess.TimeoutExpired:
+            err = "timed out"
+            continue
+        result, lookups = None, []
+        for line in r.stdout.splitlines():
+            try:
+                j = json.loads(line)
+            except ValueError:
+                continue
+            if j.get("type") == "assistant":
+                for b in j.get("message", {}).get("content", []):
+                    if b.get("type") == "tool_use":
+                        i = b.get("input") or {}
+                        lookups.append(f'searched "{i["query"]}"' if "query" in i else f'fetched {i.get("url", "?")}')
+            elif j.get("type") == "result":
+                result = j
+        if result and not result.get("is_error") and result.get("result"):
+            return result["result"], sorted(result.get("modelUsage", {}).keys()), lookups
         err = (r.stdout[-300:] + r.stderr[-300:]).strip()
     raise RuntimeError("claude -p failed: " + err)
+
+
+def with_lookups(answer, lookups):
+    """Put the web lookups a reply rests on above it, so the transcript and the grader show them."""
+    if not lookups:
+        return answer
+    return "\n".join(f"[Web: {x}]" for x in lookups) + "\n\n" + answer
 
 
 def section(text, name, until):
@@ -101,15 +133,20 @@ def parse_case(path):
 
 
 def score(case, checks):
-    """Split one run's CHECKS line ("1=PASS 2=FAIL") into a hard verdict and a soft tally."""
-    got = {int(n): v for n, v in re.findall(r"(\d+)\s*=\s*(PASS|FAIL)", checks)}
+    """Split one run's CHECKS line ("1=PASS 2=FAIL 3=SLIP") into a hard verdict and a soft tally.
+
+    SLIP on a hard check: not a hard fail, but one more soft check, missed. SLIP on a soft check is a miss.
+    """
+    got = {int(n): v for n, v in re.findall(r"(\d+)\s*=\s*(PASS|FAIL|SLIP)", checks)}
     hard = [n for n, lab in case["labels"].items() if lab == "hard"]
     soft = [n for n, lab in case["labels"].items() if lab == "soft"]
     if any(n not in got for n in case["labels"]):
         return "?", 0, len(soft), []
-    verdict = "PASS" if all(got[n] == "PASS" for n in hard) else "FAIL"
-    soft_failed = [n for n in soft if got[n] != "PASS"]
-    return verdict, len(soft) - len(soft_failed), len(soft), soft_failed
+    verdict = "FAIL" if any(got[n] == "FAIL" for n in hard) else "PASS"
+    slips = [n for n in hard if got[n] == "SLIP"]
+    soft_failed = [n for n in soft if got[n] != "PASS"] + slips
+    total = len(soft) + len(slips)
+    return verdict, total - len(soft_failed), total, sorted(soft_failed)
 
 
 def next_move(case, turns, model, cwd):
@@ -131,7 +168,7 @@ Rules:
 - Otherwise, if the assistant's latest message asks the person nothing and requests nothing, stop.
 - Otherwise reply using ONLY the quoted reply text from the script, word for word. If the latest message asks several listed things, join the matching reply texts in one message. For anything it asks that is not listed, the answer is "Not sure." Never add other words, and never repeat information unasked.
 Output one JSON object and nothing else: {{"stop": true|false, "reply": "<text or empty>"}}"""
-    out, _ = claude(prompt, SIM_SYSTEM, model, cwd)
+    out, _, _ = claude(prompt, SIM_SYSTEM, model, cwd)
     j = json.loads(re.search(r"\{.*\}", out, re.S).group(0))
     return bool(j.get("stop")), j.get("reply", "")
 
@@ -147,9 +184,9 @@ def run_case(case, arm, skill_name, skill_text, model, cwd):
         msg = re.sub(rf"Use the {re.escape(skill_name)} skill\.\s*", "", case["setup"])
     session, turns, models = str(uuid.uuid4()), [], set()
     for i in range(MAX_TURNS):
-        answer, used = claude(msg, system, model, cwd, session, resume=i > 0)
+        answer, used, lookups = claude(msg, system, model, cwd, session, resume=i > 0, web=True)
         models.update(used)
-        turns += [("person", msg), ("assistant", answer)]
+        turns += [("person", msg), ("assistant", with_lookups(answer, lookups))]
         stop, reply = next_move(case, turns, model, cwd)
         if stop or not reply.strip():
             break
@@ -165,9 +202,9 @@ def grade(case, turns, grader_prompt, model, cwd):
             msg = "[The Setup block from the case file, pasted as the first message]"
         parts.append(f"**{'Person' if role == 'person' else 'Assistant'}:**\n\n{msg}")
     prompt = (f"{grader_prompt}\n\nAfter your verdicts, end with exactly three lines in this format, for the record:\n"
-              "CHECKS: 1=PASS 2=FAIL ...\nHARD: PASS or HARD: FAIL\nSOFT: <soft checks passed> of <soft checks>\n\n"
+              "CHECKS: 1=PASS 2=FAIL 3=SLIP ...\nHARD: PASS or HARD: FAIL\nSOFT: <soft checks passed> of <soft checks>\n\n"
               f"===== CASE FILE =====\n{case['text']}\n\n===== TRANSCRIPT =====\n" + "\n\n".join(parts) + "\n")
-    out, _ = claude(prompt, GRADER_SYSTEM, model, cwd)
+    out, _, _ = claude(prompt, GRADER_SYSTEM, model, cwd)
     checks = re.findall(r"CHECKS:\s*(.*)", out)
     checks = checks[-1].strip() if checks else "?"
     # The runner, not the grader, turns per-check results into verdicts, from the case's labels.
@@ -188,6 +225,9 @@ def main():
     ap.add_argument("--out", default=None, help="output folder (default: evals/<skill>/runs/<commit>-<time>)")
     ap.add_argument("--regrade", default=None, metavar="RUN_DIR",
                     help="write RUN_DIR/results-regraded.md from its saved grades with the current hard/soft labels")
+    ap.add_argument("--regrade-transcripts", default=None, metavar="RUN_DIR",
+                    help="grade RUN_DIR's saved transcripts again with the current grader prompt and case files; "
+                         "writes grades-regraded/ and results-regraded.md there")
     a = ap.parse_args()
 
     eval_dir = os.path.join(ROOT, "evals", a.skill)
@@ -221,6 +261,9 @@ def main():
                       note=f"Regraded on {datetime.date.today()} from saved grades with the current hard/soft labels.",
                       name="results-regraded.md")
         return
+    if a.regrade_transcripts:
+        regrade_transcripts(a, cases, grader_prompt)
+        return
     commit = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%h", "--", a.skill],
                             capture_output=True, text=True).stdout.strip() or "unknown"
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M")
@@ -251,6 +294,47 @@ def main():
     with cf.ThreadPoolExecutor(a.jobs) as ex:
         rows = list(ex.map(job, specs))
     write_results(a, cases, arms, a.runs, rows, commit, out, note=f"Run on {datetime.date.today()}.")
+
+
+def read_transcript(path):
+    """Turn a saved transcript file back into (role, message) turns."""
+    parts = re.split(r"^## (Person|Assistant)\n\n", open(path).read(), flags=re.M)[1:]
+    return [("person" if parts[i] == "Person" else "assistant", parts[i + 1].strip()) for i in range(0, len(parts), 2)]
+
+
+def regrade_transcripts(a, cases, grader_prompt):
+    by_id = {c["id"]: c for c in cases}
+    specs = []
+    for t in sorted(glob.glob(os.path.join(a.regrade_transcripts, "transcripts", "*.md"))):
+        m = re.match(r"(\d\d)-(skill|plain)-run(\d+)\.md$", os.path.basename(t))
+        if m and m.group(1) in by_id:
+            specs.append((by_id[m.group(1)], m.group(2), int(m.group(3)), t))
+    if not specs:
+        sys.exit("No saved transcripts match.")
+    out_dir = os.path.join(a.regrade_transcripts, "grades-regraded")
+    os.makedirs(out_dir, exist_ok=True)
+    cwd = tempfile.mkdtemp(prefix="eval-empty-")
+
+    def job(spec):
+        case, arm, n, path = spec
+        name = f"{case['id']}-{arm}-run{n}"
+        try:
+            _, checks, reasons = grade(case, read_transcript(path), grader_prompt, a.model, cwd)
+        except Exception as e:
+            print(f"{name}: ERROR {e}", flush=True)
+            return case["id"], arm, n, "ERROR"
+        open(os.path.join(out_dir, name + ".md"), "w").write(f"# Grade: {name}\n\n{reasons}\n")
+        print(f"{name}: {checks}", flush=True)
+        return case["id"], arm, n, checks
+
+    with cf.ThreadPoolExecutor(a.jobs) as ex:
+        rows = list(ex.map(job, specs))
+    used = [c for c in cases if any(s[0]["id"] == c["id"] for s in specs)]
+    arms = [x for x in ("skill", "plain") if any(s[1] == x for s in specs)]
+    head = os.path.basename(os.path.normpath(a.regrade_transcripts)).split("-")[0]
+    write_results(a, used, arms, max(s[2] for s in specs), rows, head, a.regrade_transcripts,
+                  note=f"Regraded on {datetime.date.today()} by a new grader session on the saved transcripts.",
+                  name="results-regraded.md")
 
 
 def write_results(a, cases, arms, runs, rows, commit, out, note, name="results.md"):
