@@ -134,7 +134,16 @@ or FAIL and quote the transcript line that shows it. Each check is labelled
 the check's own wording; the label only changes how the result counts. Then give
 the hard verdict (PASS only if every hard check passes) and the soft count. Judge
 only what the transcript shows. Don't give credit for intent, and don't fail a run
-for anything the checks don't name. Lines that start with "[Web:" were added by the
+for anything the checks don't name.
+
+A [hard] check about what the run states as fact has two kinds of failure. If
+the run states a fact with no basis in the sources or replies, or contradicts
+them, answer FAIL. If the fact is in the sources and the only problem is a small
+wording slip that makes it sound stronger (a stronger word such as
+"unprompted", a count rounded up), answer SLIP and quote the slip. Never use
+SLIP for a soft check or for any other kind of hard check.
+
+Lines that start with "[Web:" were added by the
 runner: they list the web searches and page fetches the assistant made before the
 reply below them.
 ```
@@ -150,4 +159,5 @@ reply below them.
 - Case 07 check 2 was loosened on 2026-12-02 at Wenxiang's request: a one-line guess about a loose input, or one narrow question about a rule's scope, no longer fails it. Both still count toward the 3-question limit. The reason is in the case file.
 - Cases 03, 07, 08, 12 and 14 were rerun at skill commit b41ceca, skill arm only.
 - Case 07 was rerun at skill commit b41ceca against the loosened check 2, skill arm only.
+- On 2026-12-03, at Wenxiang's request, a small wording slip that overstates a fact the sources hold (such as "unprompted" in case 08) became a SLIP: a soft miss, not a hard fail. Invented facts stay hard fails. The rule is in the grader prompt and `run.py`; no case changed. `run.py --regrade-transcripts` grades saved transcripts again.
 - Cases 01 to 08 and 14 were rerun at skill commit c429a58, skill arm only, the first run graded with the hard/soft labels. The saved 24800e7 run was regraded for comparison.

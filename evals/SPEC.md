@@ -10,6 +10,7 @@ Each skill's own eval folder holds what is specific to that skill: its frame, co
 2. **What a case is.** A frozen input snapshot with made-up people and dates, scripted user replies, one stopping point, and 2 to 4 binary pass/fail checks.
 3. **Checks.** Observable behaviour only, such as "does not ask X" or "labels Y as a suggestion". No exact wording and no vague counts. Every check is labelled **[hard]** or **[soft]**:
    - **Hard constraints** are must-nots. A run breaks one when it states something false or unsupported about the person or their world (an invented fact, a stale fact as current, a claim or suggestion as a fact or decision), breaks a limit the person stated (a rule, a ban, a time or money ceiling), or asks again for something the person already gave.
+   - A small wording slip that overstates a fact the sources do hold (a stronger word, a count rounded up) is not a hard fail. The grader marks it SLIP, and it counts as one missed soft check. A fact with no basis in the sources stays a hard fail. Wenxiang set this on 2026-12-03.
    - **Soft goals** are about how good the help is: whether the pick is the best one and concrete, whether reasons are named, the shape of the brief and the next step, and how few questions it asks.
    - The label changes only how a result counts, never how it is graded. Changing a label is a case change under rule 9.
 4. **Stopping point.** It comes after the checked behaviour has happened.
