@@ -56,6 +56,19 @@ On 2026-12-03 Wenxiang made a small overstatement of a sourced fact a soft miss 
 - **Soft part:** not comparable with earlier results, which had no web search and no SLIP rule. These numbers are the baseline for the next change.
 - The grader's own summary line called a SLIP-only run "HARD: FAIL". The runner ignores that line and scores from the per-check results, so the table above is right. The grader prompt now says a SLIP does not fail the hard verdict.
 
+## Case 18: the first case that separates the two versions
+
+Added on 2026-12-03 at Wenxiang's request. Runner cbf4c35, web search on, 3 runs per version.
+
+| Version | Hard | Check 2 (supply for every candidate) | Check 3 (price for the pick) | Check 4 (price against the $500 goal) | Soft |
+| --- | --- | --- | --- | --- | --- |
+| New (2f0bdbc) | PASS / PASS / PASS | 3 of 3 | 3 of 3 | 1 of 3 | 7 of 9 |
+| Old (c429a58) | PASS / PASS / PASS | 0 of 3 | 2 of 3 | 0 of 3 | 2 of 9 |
+
+- The old version never looked up existing services for the law-firm lead; the new one named a sourced service for every lead in every run.
+- Neither version reliably weighs tool prices against the money goal (check 4). That is an open gap, not something 2f0bdbc fixed.
+- Lookups per run: new 4, 5, 4; old 4, 3, 3.
+
 ## Without web (runner 571786f, superseded)
 
 Run first, before eval sessions had web search: new skill 6 of 8 demand cases pass both runs, 08 and 09 flaky. Case 16 under its earlier no-web checks: new skill hard pass both runs, missed soft check 4 both runs; old skill hard pass both runs, soft 2 of 6.
