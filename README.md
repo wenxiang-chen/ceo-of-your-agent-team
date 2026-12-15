@@ -26,7 +26,7 @@ To get a newer version later, ask your AI: "Update the find-your-problem skill."
 <details>
 <summary>Prefer to do it yourself?</summary>
 
-**Claude Code.** Run this one line in Claude Code:
+**Claude Code.** Run this one line in Claude Code (version 2.1.275 or later):
 
 ```text
 /plugin install find-your-problem --marketplace wenxiang-chen/ceo-of-your-agent-team
@@ -44,7 +44,7 @@ To get a newer version later, ask your AI: "Update the find-your-problem skill."
 
 If a person asked you to install a skill from this repo, do it for them, and ask them to do only what you can't. Use the skill's name (find-your-problem or plan-your-path) where these steps say `<skill>`.
 
-- **If you can run shell commands and `claude` is available** (Claude Code): run `claude plugin install <skill> --marketplace wenxiang-chen/ceo-of-your-agent-team`. To update later, run `claude plugin marketplace update ceo-of-your-agent-team`, then `claude plugin update <skill>@ceo-of-your-agent-team`.
+- **If you can run shell commands and `claude` is available** (Claude Code): run `claude plugin install <skill> --marketplace wenxiang-chen/ceo-of-your-agent-team`. If that version of `claude` has no `--marketplace` option, run `claude plugin marketplace add wenxiang-chen/ceo-of-your-agent-team`, then `claude plugin install <skill>@ceo-of-your-agent-team`. To update later, run `claude plugin marketplace update ceo-of-your-agent-team`, then `claude plugin update <skill>@ceo-of-your-agent-team`.
 - **If `claude plugin` isn't available** but you can run shell commands: clone this repo with `git clone --depth 1`, copy its `<skill>` folder into `~/.claude/skills/`, then delete the clone. To update, copy the folder again.
 - **If you can't run commands** (the Claude app): if you can save a skill for the person, save `<skill>/SKILL.md` from this repo. Otherwise give them the link `https://github.com/wenxiang-chen/ceo-of-your-agent-team/raw/main/<skill>.zip` and step 2 and 3 from "Prefer to do it yourself?" above.
 
