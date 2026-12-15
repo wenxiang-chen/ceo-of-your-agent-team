@@ -56,6 +56,12 @@ The skill stops at the problem and one small test. It doesn't design the solutio
 
 The skill never guesses about you; it asks, or writes "not known yet". If you don't have a project yet, it points you to find-your-problem first.
 
+## Does it beat plain Claude?
+
+Seven made-up people asked for help finding something worth building with AI, once with find-your-problem and once with plain Claude. A blind reviewer preferred the skill in **all 7 pairs (592 vs. 467 of 700)**. The biggest gap: the skill backs its pick with real user complaints and checks what tools already exist, then gives one small test with a real person. Plain Claude mostly offered project ideas with no evidence anyone needs them.
+
+[See the side-by-side comparison](comparison/find-your-problem/README.md), with full conversations.
+
 ## Tell me how it went
 
 [Open an issue](https://github.com/wenxiang-chen/ceo-of-your-agent-team/issues) and answer any of these:
