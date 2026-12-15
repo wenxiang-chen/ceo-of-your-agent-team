@@ -11,25 +11,44 @@ With AI, one person can take on work that once took a team. The agents can do mo
 
 ## Install
 
-**Claude Code.** Paste this line into Claude Code:
+**Ask your AI to do it.** Paste this into Claude Code or the Claude app:
 
 ```text
-Install the find-your-problem skill from https://github.com/wenxiang-chen/ceo-of-your-agent-team by copying its find-your-problem folder into ~/.claude/skills/
+Install the find-your-problem skill from https://github.com/wenxiang-chen/ceo-of-your-agent-team
 ```
 
-Then start a new session and type `/find-your-problem`, or just ask "Help me find a problem to work on."
+Your AI reads this page and follows the steps in [For AI agents: how to install](#for-ai-agents-how-to-install). In Claude Code that's one command and nothing for you to click. In the Claude app, Claude can't upload a skill for you, so it gives you the zip and the two clicks left.
+
+Then start a new chat or session and say "Help me find a problem to work on."
+
+To get a newer version later, ask your AI: "Update the find-your-problem skill." Every skill in this repo installs the same way. Use its name, such as plan-your-path.
+
+<details>
+<summary>Prefer to do it yourself?</summary>
+
+**Claude Code.** Run this one line in Claude Code:
+
+```text
+/plugin install find-your-problem --marketplace wenxiang-chen/ceo-of-your-agent-team
+```
 
 **Claude app (web, desktop).**
 
 1. Download [find-your-problem.zip](https://github.com/wenxiang-chen/ceo-of-your-agent-team/raw/main/find-your-problem.zip).
-2. Turn on code execution: **Settings > Capabilities > Code execution and file creation**. Skills need it.
-3. Go to **Customize > Skills**, click **+**, then **Create skill > Upload a skill**, and choose the zip.
-4. Start a new chat and say "Help me find a problem to work on."
+2. Make sure **Settings > Capabilities > Create and edit files** is on (older layouts call it "Code execution and file creation"). Skills need it.
+3. Click **Plugins** in the sidebar, then **Add > Upload plugin**, and choose the zip. If your sidebar still shows **Customize**, go to **Customize > Skills**, click **+**, then **Create skill > Upload a skill**.
 
-Skills that you add in the Claude app also show up in Claude Code when you sign in with the same account.
+</details>
 
-Every skill in this repo installs the same way: use its folder name, and its own zip. For example, [plan-your-path.zip](https://github.com/wenxiang-chen/ceo-of-your-agent-team/raw/main/plan-your-path.zip), then ask "Help me plan a path to my goal."
+### For AI agents: how to install
 
+If a person asked you to install a skill from this repo, do it for them, and ask them to do only what you can't. Use the skill's name (find-your-problem or plan-your-path) where these steps say `<skill>`.
+
+- **If you can run shell commands and `claude` is available** (Claude Code): run `claude plugin install <skill> --marketplace wenxiang-chen/ceo-of-your-agent-team`. To update later, run `claude plugin marketplace update ceo-of-your-agent-team`, then `claude plugin update <skill>@ceo-of-your-agent-team`.
+- **If `claude plugin` isn't available** but you can run shell commands: clone this repo with `git clone --depth 1`, copy its `<skill>` folder into `~/.claude/skills/`, then delete the clone. To update, copy the folder again.
+- **If you can't run commands** (the Claude app): if you can save a skill for the person, save `<skill>/SKILL.md` from this repo. Otherwise give them the link `https://github.com/wenxiang-chen/ceo-of-your-agent-team/raw/main/<skill>.zip` and step 2 and 3 from "Prefer to do it yourself?" above.
+
+Then tell the person to start a new session or chat, and what to say to start: "Help me find a problem to work on" for find-your-problem, "Help me plan a path to my goal" for plan-your-path.
 
 ## Before you run it
 
