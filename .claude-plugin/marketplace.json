@@ -1,0 +1,26 @@
+{
+  "name": "ceo-of-your-agent-team",
+  "description": "Free Claude skills for doing your own work with AI agents",
+  "owner": {
+    "name": "Wenxiang Chen",
+    "url": "https://wenxiangchen.com/"
+  },
+  "plugins": [
+    {
+      "name": "find-your-problem",
+      "source": "./",
+      "description": "Find a concrete problem worth solving with AI, backed by real demand, that fits your experience and limits",
+      "skills": ["./find-your-problem"],
+      "license": "MIT",
+      "homepage": "https://github.com/wenxiang-chen/ceo-of-your-agent-team"
+    },
+    {
+      "name": "plan-your-path",
+      "source": "./",
+      "description": "Turn a problem and a goal into 2 to 4 milestones you learn by building",
+      "skills": ["./plan-your-path"],
+      "license": "MIT",
+      "homepage": "https://github.com/wenxiang-chen/ceo-of-your-agent-team"
+    }
+  ]
+}
